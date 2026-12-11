@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "buildCommand": "python3 build3.py dist",
+  "outputDirectory": "dist",
+  "installCommand": ""
+}
