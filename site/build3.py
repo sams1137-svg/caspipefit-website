@@ -48,7 +48,7 @@ VID = ('<div class="khero__art khero__vid" role="img" aria-label="CAS logo assem
 CSS = ('<style>.khero__vid{opacity:1;width:46%;max-width:760px;right:1%;top:44%;'
        '-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 8%,#000 90%,transparent);-webkit-mask-composite:source-in;'
        'mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 8%,#000 90%,transparent);mask-composite:intersect}'
-       '.khero__vid canvas,.khero__vid img{display:block;width:100%;height:auto;aspect-ratio:16/9}.khero__vid img[hidden]{display:none}'
+       '.khero__vid canvas,.khero__vid img{display:block;width:100%;height:auto;aspect-ratio:16/9}.khero__vid img{position:absolute;left:0;top:0}.khero__vid img[hidden]{display:none}'
        '.khero__snd{position:absolute;z-index:3;right:4%;top:calc(44% + min(8vw,140px));width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(1,37,80,.55);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px)}.khero__snd:hover{background:#012550;border-color:#fff}'
        '@media(max-width:1080px){.khero .khero__snd{top:auto;right:auto;left:50%;transform:translateX(-50%);margin-top:14px;width:36px;height:36px}.khero .khero__vid{display:block;position:relative;transform:none;right:auto;top:auto;width:min(94%,680px);margin:16px auto -56px;opacity:1}}'
        '@media(max-width:820px){.khero .khero__vid{margin:8px auto -48px}}</style>')
