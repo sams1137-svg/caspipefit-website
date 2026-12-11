@@ -41,14 +41,16 @@ for name, m in MEDIA.items():
     if m.get('b64'): d = base64.b64decode(d)
     assert hashlib.sha1(d).hexdigest() == m['sha1'], name + ' corrupted'
     open(os.path.join(b.OUT, 'assets', name), 'wb').write(d)
-VID = ('<div class="khero__art khero__vid">'
-       '<video id="heroVid" muted playsinline autoplay preload="auto" poster="/assets/cas-logo-anim-poster.webp" aria-label="CAS logo assembling from pipes, flanges and a valve">'
-       '<source src="/assets/cas-logo-anim.webm" type="video/webm"></video></div>'
-       '<script>(function(){var v=document.getElementById("heroVid");if(!v)return;'
-       'var ua=navigator.userAgent,saf=/^((?!chrome|chromium|crios|fxios|edg|android).)*safari/i.test(ua),'
-       'rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;'
-       'if(saf||rm||!v.canPlayType(\'video/webm; codecs="vp9"\')){var i=new Image();i.src=v.poster;i.alt="CAS Pipefit logo";v.replaceWith(i);}})();</script>')
-CSS = '<style>.khero__vid{opacity:1;width:46%;max-width:760px;right:1%;top:44%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 8%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 8%,#000 90%,transparent);mask-composite:intersect}.khero__vid video,.khero__vid img{display:block;width:100%;height:auto}@media(max-width:1100px){.khero__vid{opacity:.35;width:70%}}</style>'
+VID = ('<div class="khero__art khero__vid" role="img" aria-label="CAS logo assembling from pipes, flanges and a valve">'
+       '<canvas id="heroCv" width="960" height="540"></canvas>'
+       '<img id="heroImg" src="/assets/cas-logo-anim-poster.webp" alt="" width="1280" height="720" hidden></div>'
+       '<script>' + open(os.path.join(HERE, 'herovid.js'), encoding='utf-8').read() + '</script>')
+CSS = ('<style>.khero__vid{opacity:1;width:46%;max-width:760px;right:1%;top:44%;'
+       '-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 8%,#000 90%,transparent);-webkit-mask-composite:source-in;'
+       'mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 8%,#000 90%,transparent);mask-composite:intersect}'
+       '.khero__vid canvas,.khero__vid img{display:block;width:100%;height:auto;aspect-ratio:16/9}.khero__vid img[hidden]{display:none}'
+       '@media(max-width:1080px){.khero .khero__vid{display:block;position:relative;transform:none;right:auto;top:auto;width:min(94%,680px);margin:16px auto -56px;opacity:1}}'
+       '@media(max-width:820px){.khero .khero__vid{margin:8px auto -48px}}</style>')
 p = os.path.join(b.OUT, 'index.html'); h = open(p, encoding='utf-8').read()
 h2 = re.sub(r'<div class="khero__art">.*?</div>\s*(?=<div class="wrap khero__in">)', VID + '\n ', h, count=1, flags=re.S)
 assert h2 != h, 'hero art not found'
