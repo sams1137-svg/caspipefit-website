@@ -49,9 +49,14 @@ CSS = ('<style>.khero__vid{opacity:1;width:46%;max-width:760px;right:1%;top:44%;
        '-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 8%,#000 90%,transparent);-webkit-mask-composite:source-in;'
        'mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 8%,#000 90%,transparent);mask-composite:intersect}'
        '.khero__vid canvas,.khero__vid img{display:block;width:100%;height:auto;aspect-ratio:16/9}.khero__vid img[hidden]{display:none}'
-       '@media(max-width:1080px){.khero .khero__vid{display:block;position:relative;transform:none;right:auto;top:auto;width:min(94%,680px);margin:16px auto -56px;opacity:1}}'
+       '.khero__snd{position:absolute;z-index:3;right:4%;top:calc(44% + min(8vw,140px));width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(1,37,80,.55);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px)}.khero__snd:hover{background:#012550;border-color:#fff}'
+       '@media(max-width:1080px){.khero .khero__snd{top:auto;right:auto;left:50%;transform:translateX(-50%);margin-top:14px;width:36px;height:36px}.khero .khero__vid{display:block;position:relative;transform:none;right:auto;top:auto;width:min(94%,680px);margin:16px auto -56px;opacity:1}}'
        '@media(max-width:820px){.khero .khero__vid{margin:8px auto -48px}}</style>')
 p = os.path.join(b.OUT, 'index.html'); h = open(p, encoding='utf-8').read()
 h2 = re.sub(r'<div class="khero__art">.*?</div>\s*(?=<div class="wrap khero__in">)', VID + '\n ', h, count=1, flags=re.S)
 assert h2 != h, 'hero art not found'
 open(p, 'w', encoding='utf-8').write(h2.replace('</head>', CSS + '</head>', 1))
+
+# AI search files and schema (2026-12-11)
+import ai
+ai.run(b, b.OUT, g['pdata'].PRODUCTS, g['pages2'].G)
