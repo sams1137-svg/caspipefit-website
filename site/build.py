@@ -35,7 +35,7 @@ def head(title, desc, path):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=7">
+<link rel="stylesheet" href="/assets/site.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -47,7 +47,7 @@ def header(active):
         return f'<a href="{href}"{cur}>{label}</a>'
     return f'''<div class="topbar"><div class="wrap topbar__in">
  <div class="topbar__l"><a href="tel:{TEL}">{PHONE}</a><a href="{WA}">WhatsApp</a><a href="/resources/weight-calculator">Weight calculator</a><span class="hide-s">Umbergaon, Gujarat, India</span></div>
- <div class="topbar__r"><span>Every dispatch with <b>EN 10204 3.1</b> certificates</span></div>
+ <div class="topbar__r"><span class="topbar__tag">Trust is our value. Excellence is our promise.</span></div>
 </div></div>
 <header class="hdr"><div class="wrap hdr__in">
  <a class="brand" href="/" aria-label="CAS Pipefit home"><img src="/assets/cas-logo.webp" alt="CAS Pipefit logo" width="420" height="143"><span class="brand__name">CAS Pipefit<small>Pvt. Ltd.</small></span></a>
@@ -56,9 +56,8 @@ def header(active):
   {a('/products', 'Products', 'products')}
   {a('/materials', 'Materials', 'materials')}
   {a('/#industries', 'Industries', 'industries')}
-  {a('/#quality', 'Quality', 'quality')}
   {a('/resources', 'Resources', 'resources')}
-  {a('/about', 'Company', 'about')}
+  <div class="dd">{a('/about', 'Company', 'about')}<div class="dd__menu"><a href="/about">About CAS Pipefit</a><a href="/#quality">Quality</a><a href="/#how-we-work">How we work</a><a href="/blog">Blog</a><a href="/contact">Contact</a></div></div>
   {a('/contact', 'Contact', 'contact')}
   {a('/blog', 'Blog', 'blog')}
   <a class="btn" href="/contact">Request a quotation <span class="arr">&rarr;</span></a>
@@ -111,7 +110,7 @@ FOOTER = f'''</main>
  </div>
  <div class="ftr__bot"><span>© 2026 CAS Pipefit Pvt. Ltd. · GSTIN 24AAJCC0213B2ZJ</span><span><a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms of Use</a> · Product drawings on this site are illustrations.</span></div>
 </div></footer>
-<script src="/assets/site.js?v=6" defer></script>
+<script src="/assets/site.js?v=7" defer></script>
 </body>
 </html>
 '''
@@ -219,7 +218,7 @@ def home():
  <div class="khero__bg"></div>
  <div class="khero__art">{art.HERO}</div>
  <div class="wrap khero__in">
-  <p class="eyebrow">Stainless steel piping spools · Precision fabrication</p>
+  <p class="eyebrow khero__tag">Trust is our value · Excellence is our promise</p>
   <h1>Built on experience. <em>Driven by engineering.</em> Defined by precision.</h1>
   <p class="lead">CAS Pipefit turns your drawings into inspection-ready piping spools, headers and assemblies in stainless steel, duplex and nickel alloys, for oil &amp; gas, chemical, pharmaceutical, food and data centre projects.</p>
   <div class="hero__cta"><a class="btn btn--light" href="/contact">Request a quotation <span class="arr">&rarr;</span></a><a class="link" href="/products">Explore products</a></div>
