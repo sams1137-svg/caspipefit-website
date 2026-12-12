@@ -60,3 +60,17 @@ open(p, 'w', encoding='utf-8').write(h2.replace('</head>', CSS + '</head>', 1))
 # AI search files and schema (2026-12-11)
 import ai
 ai.run(b, b.OUT, g['pdata'].PRODUCTS, g['pages2'].G)
+# SEO (2026-12-12): the templated type and grade x type product pages share most of their text.
+# Keep them for visitors and links, but ask search engines not to index them, and leave them out of the sitemap,
+# so Google sees no near-duplicate or mass-produced pages.
+import glob as _g
+_thin = [p for p in _g.glob(os.path.join(b.OUT, 'products', '*', '*.html')) + _g.glob(os.path.join(b.OUT, 'products', '*', '*', '*.html'))]
+_thin_urls = set()
+for p in _thin:
+    h = open(p, encoding='utf-8').read()
+    if 'name="robots"' not in h:
+        open(p, 'w', encoding='utf-8').write(h.replace('</head>', '<meta name="robots" content="noindex, follow">\n</head>', 1))
+    _thin_urls.add('/' + os.path.relpath(p, b.OUT)[:-5].replace(os.sep, '/'))
+sm = os.path.join(b.OUT, 'sitemap.xml'); s = open(sm).read()
+s = re.sub(r'<url><loc>' + re.escape(b.SITE) + r'(/[^<]*)</loc>.*?</url>', lambda m: '' if m.group(1) in _thin_urls else m.group(0), s, flags=re.S)
+open(sm, 'w').write(s)

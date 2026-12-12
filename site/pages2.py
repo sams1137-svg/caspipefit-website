@@ -15,7 +15,7 @@ def crumbs(*parts):
 def faq(items):
     if not items: return ''
     d = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in items)
-    return f'<section class="sec" id="faq"><div class="wrap"><div class="sec__head rv"><p class="num"><i>?</i> Questions</p><h2 class="h2">Questions engineers ask</h2></div><div class="faq rv">{d}</div></div></section>'
+    return f'<section class="sec" id="faq"><div class="wrap"><div class="sec__head rv"><p class="num"><i>?</i> Questions</p><h2 class="h2">Your questions, answered</h2></div><div class="faq rv">{d}</div></div></section>'
 
 def faq_ld(items):
     if not items: return ''
@@ -89,7 +89,7 @@ def product_page(b, p):
 </div></section>
 
 <section class="sec sec--tint" id="glance" style="scroll-margin-top:90px"><div class="wrap">
- <div class="sec__head sec__head--row rv"><div><p class="num"><i>02</i> At a glance</p><h2 class="h2">Range and specification</h2></div><p>Ranges are indicative and confirmed against your specification at enquiry.</p></div>
+ <div class="sec__head sec__head--row rv"><div><p class="num"><i>02</i> At a glance</p><h2 class="h2">Range and specification</h2></div><p>The ranges below are a guide. We check each line against your specification when you send an enquiry.</p></div>
  <div class="rv">{glance}</div>
 </div></section>
 
@@ -126,7 +126,7 @@ def product_page(b, p):
 </div></section>
 {faq(p['faq'])}
 <section class="sec sec--tint"><div class="wrap"><div class="sec__head rv"><p class="num"><i>&mdash;</i> More products</p></div><div class="chips rv">{others}</div></div></section>
-''' + faq_ld(p['faq']) + '<script type="application/ld+json">' + json.dumps(ld) + '</script>' + b.band(f'Request {p["name"].lower()} to your specification', 'Send your drawing or list with grade, size and quantity. We reply with a technical quotation.') + b.FOOTER
+''' + faq_ld(p['faq']) + '<script type="application/ld+json">' + json.dumps(ld) + '</script>' + b.band(f'Quote for {p["name"].lower()}: send us your list', 'Send your drawing or list with grade, size and quantity. We reply with a technical quotation.') + b.FOOTER
 
 # ---------------- MATERIALS ----------------
 def g_ys(g): return int(g['mech'][1].split(' / ')[-1])
@@ -145,7 +145,7 @@ def materials_hub(b):
  {fams}
 </div></section>
 <section class="sec sec--tint"><div class="wrap">
- <div class="sec__head sec__head--row rv"><div><p class="num"><i>02</i> Grade index</p><h2 class="h2">Key properties side by side</h2></div><p>Minimum room-temperature values for annealed pipe. The mill test certificate governs.</p></div>
+ <div class="sec__head sec__head--row rv"><div><p class="num"><i>02</i> Grade index</p><h2 class="h2">Key properties side by side</h2></div><p>Minimum room-temperature values for annealed pipe. Your mill certificate takes precedence.</p></div>
  <div class="rv">{tbl(['Grade', 'UNS', 'W.Nr.', 'PREN', 'Yield min (MPa)', 'Tensile min (MPa)', 'Density (g/cm³)'], rows, 'tbl tbl--data')}</div>
 </div></section>
 <section class="sec" id="compare"><div class="wrap">
@@ -190,31 +190,31 @@ def grade_page(b, g):
  <div class="rv">{chem}</div>
 </div></section>
 <section class="sec sec--tint" id="mech"><div class="wrap two two--top">
- <div class="rv"><p class="num"><i>02</i> Mechanical</p><h2 class="h2">Mechanical properties</h2><hr class="rule"><p style="margin-top:24px">Minimum room-temperature values for annealed pipe. The mill test certificate supplied with your order governs.</p></div>
+ <div class="rv"><p class="num"><i>02</i> Mechanical</p><h2 class="h2">Mechanical properties</h2><hr class="rule"><p style="margin-top:24px">Minimum room-temperature values for annealed pipe. If these figures and your mill certificate differ, the certificate applies.</p></div>
  <div class="rv">{mech}</div>
 </div></section>
 <section class="sec" id="phys"><div class="wrap two two--top">
- <div class="rv"><p class="num"><i>03</i> Physical</p><h2 class="h2">Physical properties</h2><hr class="rule"><p style="margin-top:24px">Use the density in our <a href="/resources/weight-calculator?g={g['slug']}">weight calculator</a> to estimate pipe, tube, bar and plate weights in this grade.</p></div>
+ <div class="rv"><p class="num"><i>03</i> Physical</p><h2 class="h2">Physical data</h2><hr class="rule"><p style="margin-top:24px">Use the density in our <a href="/resources/weight-calculator?g={g['slug']}">weight calculator</a> to estimate pipe, tube, bar and plate weights in this grade.</p></div>
  <div class="rv">{phys}</div>
 </div></section>
 <section class="sec sec--tint" id="specs"><div class="wrap">
- <div class="sec__head rv"><p class="num"><i>04</i> Specifications</p><h2 class="h2">Product forms and specifications</h2></div>
+ <div class="sec__head rv"><p class="num"><i>04</i> Specifications</p><h2 class="h2">Forms we supply, by specification</h2></div>
  <div class="rv">{specs}</div>
  <p class="small rv">Fabricated in this grade:</p><div class="chips rv">{spools}</div>
 </div></section>
 <section class="sec" id="weld"><div class="wrap two two--top">
  <div class="rv"><p class="num"><i>05</i> Fabrication</p><h2 class="h2">Welding and fabrication</h2><hr class="rule"><p style="margin-top:24px">{g['weld']}</p><p>All welding at CAS Pipefit is carried out to qualified procedures, with inert gas back-purging on stainless, duplex and nickel alloys.</p></div>
- <div class="rv"><h3 class="h3">Typical applications</h3><ul class="ticks">{apps}</ul></div>
+ <div class="rv"><h3 class="h3">Where it is used</h3><ul class="ticks">{apps}</ul></div>
 </div></section>
 <section class="sec sec--tint" id="eq"><div class="wrap two two--top">
  <div class="rv"><p class="num"><i>06</i> Equivalents</p><h2 class="h2">Standards and equivalents</h2><hr class="rule"></div>
  <div class="rv">{eq}</div>
 </div></section>
 <section class="sec"><div class="wrap">
- <div class="sec__head rv"><p class="num"><i>07</i> Related</p><h2 class="h2">Related grades</h2></div>
+ <div class="sec__head rv"><p class="num"><i>07</i> Related</p><h2 class="h2">Similar grades to consider</h2></div>
  <div class="gtiles rv">{rel}</div><div class="cta-row" style="justify-content:flex-start"><a class="link" href="/materials#compare">Compare grades side by side &rarr;</a></div>
 </div></section>
-{faq(gf)}{faq_ld(gf)}''' + b.band(f'Request {plain} to your specification', 'Pipe, fittings, flanges or fabricated spools, with EN 10204 3.1 certificates.') + b.FOOTER
+{faq(gf)}{faq_ld(gf)}''' + b.band(f'Get a price for {plain}', 'Pipe, fittings, flanges or fabricated spools, with EN 10204 3.1 certificates.') + b.FOOTER
 
 # ---------------- RESOURCES ----------------
 def kgm(od, t, d=8.0): return math.pi * t * (od - t) * d / 1000
@@ -240,11 +240,11 @@ def calc_page(b):
         if n in ('1/8', '1/4', '3/8', '3-1/2'): continue
         rows.append([f'{n}"', dn, f'{od:.1f}'] + [f'{kgm(od, sch[c]):.2f}' if c in sch else '–' for c in cols])
     ref = tbl(['NPS', 'DN', 'OD mm'] + [f'Sch {c}' for c in cols], rows, 'tbl tbl--data tbl--num')
-    q = [('How is pipe weight calculated?', 'Weight per metre = π × wall × (OD − wall) × density ÷ 1000, with OD and wall in mm and density in g/cm³, giving kg/m. For NPS 2 Schedule 40S in SS 316L: π × 3.91 × (60.3 − 3.91) × 8.00 ÷ 1000 = 5.54 kg/m.'),
+    q = [('How is pipe weight calculated?', 'Weight per metre = π × wall × (OD − wall) × density ÷ 1000, with OD and wall in mm and density in g/cm³, giving kg/m. Example, NPS 4 Schedule 10S in SS 304L: π × 3.05 × (114.3 − 3.05) × 8.00 ÷ 1000 = 8.53 kg/m.'),
          ('Why does the actual weight differ?', 'Calculated weights use nominal dimensions. Mill tolerances on OD and wall mean actual weight can differ by a few per cent. Actual weights are confirmed at dispatch.'),
          ('Which density should I use for stainless steel?', '8.00 g/cm³ is standard for 304/304L and 316/316L. Duplex grades are lighter (about 7.8) and nickel alloys heavier (8.4 to 8.9).'),
          ('What do 5S, 10S, 40S and 80S mean?', 'They are the stainless pipe schedules of ASME B36.19M. Up to NPS 10, 40S and 80S match Schedule 40 and 80 of ASME B36.10M.')]
-    return b.head('Pipe Weight Calculator | Stainless, Duplex &amp; Nickel Alloy | CAS Pipefit', 'Free pipe, tube, bar and plate weight calculator for stainless steel, duplex and nickel alloys. NPS and schedule or OD x wall, kg/m, lb/ft and totals.', '/resources/weight-calculator') + b.header('resources') + phero(b, crumbs(('/resources', 'Resources'), (None, 'Weight calculator')), 'Resources · Calculator', 'Pipe, tube, bar &amp; plate weight calculator', 'Theoretical weights in stainless, duplex and nickel alloy grades. Choose a shape, a grade and a size, then add lines to a list you can copy or send to us.') + f'''
+    return b.head('Pipe Weight Calculator | Stainless, Duplex &amp; Nickel Alloy | CAS Pipefit', 'Free pipe, tube, bar and plate weight calculator for stainless steel, duplex and nickel alloys. NPS and schedule or OD x wall, kg/m, lb/ft and totals.', '/resources/weight-calculator') + b.header('resources') + phero(b, crumbs(('/resources', 'Resources'), (None, 'Weight calculator')), 'Resources · Calculator', 'Steel weight calculator for pipe, tube, bar and plate', 'Calculated weights in stainless, duplex and nickel alloy grades. Choose a shape, a grade and a size, then add lines to a list you can copy or send to us.') + f'''
 <section class="sec"><div class="wrap"><div class="calc" id="calc">
  <form class="calc__in" onsubmit="return false">
   <fieldset class="seg" id="shape"><legend>Shape</legend>
@@ -267,7 +267,7 @@ def calc_page(b):
  <div class="scroll"><table class="tbl tbl--data"><thead><tr><th>Item</th><th>Grade</th><th>Length</th><th>Qty</th><th>kg</th><th></th></tr></thead><tbody id="mtob"></tbody><tfoot><tr><td colspan="4">Total</td><td id="mtot"></td><td></td></tr></tfoot></table></div>
  <div class="cta-row" style="justify-content:flex-start"><a class="btn" id="mwa" href="#" target="_blank" rel="noopener">Send list for quotation on WhatsApp</a><button class="btn btn--ghost" id="mcp" type="button">Copy list</button><button class="link" id="mclr" type="button">Clear</button></div>
 </div>
-<p class="small">Theoretical weights from nominal dimensions. Actual weight varies with mill tolerance and is confirmed at dispatch against the EN 10204 3.1 certificate.</p></div></section>
+<p class="small">These are calculated from nominal sizes. Mill tolerances mean the delivered weight can differ slightly; we record the real weight on the packing list when your order ships.</p></div></section>
 
 <section class="sec sec--tint"><div class="wrap">
  <div class="sec__head sec__head--row rv"><div><p class="num"><i>01</i> Reference</p><h2 class="h2">Stainless pipe weight, kg per metre</h2></div><p>SS 304/304L and 316/316L (density 8.00 g/cm³), ASME B36.19M stainless schedules. For other grades, multiply by density ÷ 8.00.</p></div>

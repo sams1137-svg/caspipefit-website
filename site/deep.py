@@ -126,7 +126,7 @@ def run(b, OUT, PD, G, gd):
  <div class="rv">{tbl(['Item', 'Detail'], [('Specification', spec), ('Dimensional standard', t[2]), ('Grade', g['name']), ('UNS', g['uns']), ('W.Nr.', g['wnr']), ('Certificates', 'EN 10204 3.1')])}</div>
 </div></section>
 <section class="sec sec--tint" id="chem"><div class="wrap two two--top">
- <div class="rv"><p class="num"><i>01</i> Chemistry</p><h2 class="h2">{g['name']} chemical composition</h2><hr class="rule"><p style="margin-top:24px">Limits per {spec}. The mill test certificate supplied with your order governs. <a class="link" href="/materials/{g['slug']}">Full {g['name']} data &rarr;</a></p></div>
+ <div class="rv"><p class="num"><i>01</i> Chemistry</p><h2 class="h2">{g['name']} chemical composition</h2><hr class="rule"><p style="margin-top:24px">Limits per {spec}. If these figures and your mill certificate differ, the certificate applies. <a class="link" href="/materials/{g['slug']}">Full {g['name']} data &rarr;</a></p></div>
  <div class="rv">{chem}</div>
 </div></section>
 <section class="sec" id="mech"><div class="wrap two two--top">

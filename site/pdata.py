@@ -125,7 +125,7 @@ PRODUCTS = [
           ('Facing', 'Raised face (RF), flat face (FF), ring-type joint (RTJ)'), ('Materials', 'ASTM A182 F304/L, F316/L, F51, F53, F55; ASTM B564 nickel alloys'),
           ('Bore', 'To match the pipe schedule')],
   types=[('Weld neck (WN)', 'Tapered hub, butt-welded to pipe; for high pressure and cyclic duty.', 'ASME B16.5'),
-         ('Slip-on (SO)', 'Slides over the pipe and is fillet welded; easy alignment.', 'ASME B16.5'),
+         ('Slip-on (SO)', 'The pipe passes through the bore and is held by two fillet welds; quick to line up.', 'ASME B16.5'),
          ('Blind (BL)', 'Closes the end of a line or nozzle.', 'ASME B16.5'),
          ('Lap joint (LJ)', 'Used with stub ends; rotates for bolt alignment.', 'ASME B16.5'),
          ('Socket weld (SW)', 'For small-bore, high-pressure lines.', 'ASME B16.5'),
