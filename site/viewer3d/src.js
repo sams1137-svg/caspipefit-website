@@ -19,8 +19,11 @@ function plateG(R, rb, t, holes) { // ring plate with bolt holes, extruded along
     const a = Math.PI / holes.n + k * 2 * Math.PI / holes.n, h = new THREE.Path();
     h.absarc(holes.bc * Math.cos(a), holes.bc * Math.sin(a), holes.d / 2, 0, Math.PI * 2, true); s.holes.push(h);
   }
-  const g = new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: true, bevelThickness: 0.8, bevelSize: 0.8, bevelSegments: 2, curveSegments: 72 });
-  g.rotateX(-Math.PI / 2); return g; // extrude goes +Y from 0..t
+  const g = new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: true, bevelThickness: 0.8, bevelSize: 0.8, bevelSegments: 2, curveSegments: 160 });
+  g.rotateX(-Math.PI / 2); // extrude goes +Y from 0..t
+  // smooth outer rim: the extruded side is faceted, so wrap it in a finely segmented lathe band
+  const rim = lathe([[R + 0.2, -0.8], [R + 1, 0], [R + 1, t], [R + 0.2, t + 0.8]], 256).toNonIndexed();
+  return mergeGeometries([g.index ? g.toNonIndexed() : g, rim]);
 }
 // weld neck flange; face at y=0 facing -Y, neck going +Y. sizes loosely after a 4" Class 150
 function wnFlange(o = {}) {
@@ -127,12 +130,12 @@ M['piping-spools'] = () => {
 };
 M['headers-manifolds'] = () => {
   const g = new THREE.Group(), ro = 84, ri = 78;
-  g.add(at(mesh(pipeG(ro, ri, 760)), -380, 0, 0, 0, 0, -Math.PI / 2));
-  g.add(at(mesh(wnFlange({ R: 140, rb: 78, t: 26, n: 8, bc: 120, hd: 22, hub: 88, rn: 84, rh: 98, rf: 108 }).geo), -494, 0, 0, 0, 0, -Math.PI / 2));
-  const cap = mesh(new THREE.SphereGeometry(ro, SEG, 32, 0, Math.PI * 2, 0, Math.PI / 2)); cap.scale.set(1, 0.5, 1); at(cap, 380, 0, 0, 0, 0, -Math.PI / 2); g.add(cap);
-  g.add(bead(ro + 0.5, -380, 0, 0, X1), bead(ro + 0.5, 380, 0, 0, X1));
+  g.add(at(mesh(pipeG(ro, ri, 900)), -450, 0, 0, 0, 0, -Math.PI / 2));
+  g.add(at(mesh(wnFlange({ R: 140, rb: 78, t: 26, n: 8, bc: 120, hd: 22, hub: 88, rn: 84, rh: 98, rf: 108 }).geo), -564, 0, 0, 0, 0, -Math.PI / 2));
+  const cap = mesh(new THREE.SphereGeometry(ro, SEG, 32, 0, Math.PI * 2, 0, Math.PI / 2)); cap.scale.set(1, 0.5, 1); at(cap, 450, 0, 0, 0, 0, -Math.PI / 2); g.add(cap);
+  g.add(bead(ro + 0.5, -450, 0, 0, X1), bead(ro + 0.5, 450, 0, 0, X1));
   const yb = Math.sqrt(ro * ro - 44.5 * 44.5);
-  for (const x of [-240, -80, 80, 240]) {
+  for (const x of [-330, -110, 110, 330]) { // 220 pitch > 190 flange OD, so flanges never touch
     g.add(at(mesh(pipeG(44.5, 40, 170 - yb)), x, yb, 0));
     g.add(at(mesh(wnFlange({ R: 95, rb: 40, t: 20, n: 4, bc: 76, hd: 19, hub: 62, rn: 44.5, rh: 54, rf: 63 }).geo), x, 252, 0, Math.PI, 0, 0));
     g.add(bead(45, x, 170, 0, Y1), bead(47, x, yb + 4, 0, Y1));
@@ -172,26 +175,37 @@ M['sanitary-fittings'] = () => {
   g.add(at(mesh(pipeG(ro, ri, 130)), 159, 0, 0, 0, 0, Math.PI / 2));
   g.add(at(mesh(pipeG(32, 23.8, 1.2), navy()), -0.6, 0, 0, 0, 0, -Math.PI / 2));
   const clamp = mesh(lathe([[33.5, -15], [41, -12], [42, 0], [41, 12], [33.5, 15], [37, 0], [33.5, -15]]), steelDark()); at(clamp, 0, 0, 0, 0, 0, Math.PI / 2); g.add(clamp);
-  g.add(at(mesh(new THREE.BoxGeometry(14, 22, 16), steelDark()), 0, 50, 0));
+  for (const zz of [-8, 8]) g.add(at(mesh(new THREE.BoxGeometry(14, 16, 6), steelDark()), 0, 47, zz));       // clamp lugs
+  g.add(at(mesh(new THREE.CylinderGeometry(3.5, 3.5, 44, 16), steelDark()), 0, 50, 6, Math.PI / 2, 0, 0)); // bolt through lugs
+  g.add(at(mesh(new THREE.BoxGeometry(26, 10, 6), steelDark()), 0, 50, 26));                                 // wing nut
+  g.add(at(mesh(new THREE.CylinderGeometry(5, 5, 22, 16), steelDark()), 0, -45, 0, Math.PI / 2, 0, 0));      // hinge
   g.add(mark('SS316L | ASTM A270 | 2" OD', ro + 0.3, 7, X1, V(-110, 0, 0), 0.3), mark('SS316L | ASTM A270 | 2" OD', ro + 0.3, 7, X1, V(110, 0, 0), 0.3));
   g.scale.setScalar(1.6); return g;
 };
 M['sfn-data-centre'] = () => {
-  const g = new THREE.Group(), ro = 57, ri = 51;
-  for (const [y, z] of [[90, 0], [-50, 70]]) {
-    g.add(at(mesh(pipeG(ro, ri, 860)), -430, y, z, 0, 0, -Math.PI / 2));
-    g.add(at(mesh(wnFlange().geo), -530, y, z, 0, 0, -Math.PI / 2));
-    g.add(bead(ro + 0.5, -430, y, z, X1));
+  const g = new THREE.Group(), ro = 57, ri = 51, L = 860, rb = 21;
+  const zb = Math.sqrt(ro * ro - rb * rb);
+  const valve = (x, y) => { // inline ball valve on a branch running along +Z
+    const v = new THREE.Group();
+    v.add(at(mesh(lathe([[rb, 0], [27, 0], [27, 10], [33, 18], [33, 42], [27, 50], [27, 60], [rb, 60], [rb, 0]])), 0, 0, 0, Math.PI / 2, 0, 0)); // body, axis Z
+    v.add(at(mesh(new THREE.CylinderGeometry(6, 6, 22, 24), steelDark()), 0, 42, 30));
+    const lever = mesh(new THREE.BoxGeometry(14, 6, 86), navy()); at(lever, 0, 54, 62); v.add(lever);
+    return at(v, x, y, 0);
+  };
+  for (const [y, tag] of [[130, 'SUPPLY'], [-130, 'RETURN']]) {
+    g.add(at(mesh(pipeG(ro, ri, L)), -L / 2, y, 0, 0, 0, -Math.PI / 2));
+    g.add(at(mesh(wnFlange().geo), -L / 2 - 100, y, 0, 0, 0, -Math.PI / 2));
+    const cap = mesh(new THREE.SphereGeometry(ro, SEG, 32, 0, Math.PI * 2, 0, Math.PI / 2)); cap.scale.set(1, 0.5, 1); g.add(at(cap, L / 2, y, 0, 0, 0, -Math.PI / 2));
+    g.add(bead(ro + 0.5, -L / 2, y, 0, X1), bead(ro + 0.5, L / 2, y, 0, X1));
+    for (const x of [-270, -90, 90, 270]) {
+      g.add(at(mesh(pipeG(rb, 18, 90 - zb)), x, y, zb, Math.PI / 2, 0, 0));          // nipple from header to valve
+      const v = valve(x, y); v.position.z = 90; g.add(v);
+      g.add(at(mesh(pipeG(rb, 18, 40)), x, y, 150, Math.PI / 2, 0, 0));             // outlet to rack hose
+      g.add(at(mesh(lathe([[18, 0], [rb, 0], [32, 6], [32, 13], [18, 13], [18, 0]])), x, y, 190, Math.PI / 2, 0, 0)); // ferrule end
+      g.add(bead(rb + 1.5, x, y, zb + 2, Z1));
+    }
+    g.add(mark('SS316L | SFN ' + tag + ' | DN100 | HEAT NO. 26K5873-01', ro + 0.4, 17, X1, V(-60, y, 0), -0.9));
   }
-  const zb = Math.sqrt(ro * ro - 21 * 21);
-  for (const x of [-300, -100, 100, 300]) {
-    g.add(at(mesh(pipeG(21, 18, 150 - zb)), x, 90, zb, Math.PI / 2, 0, 0));
-    g.add(at(mesh(new THREE.SphereGeometry(30, 48, 24)), x, 90, 150));
-    g.add(at(mesh(new THREE.BoxGeometry(70, 10, 18), navy()), x, 128, 150));
-    g.add(at(mesh(pipeG(21, 18, 120 - zb)), x, -50, 70 + zb, Math.PI / 2, 0, 0));
-    g.add(bead(23, x, 90, zb + 3, Z1), bead(23, x, -50, 70 + zb + 3, Z1));
-  }
-  g.add(mark('SS316L | SFN SUPPLY | DN100 | HEAT NO. 26K5873-01', ro + 0.4, 17, X1, V(-200, 90, 0), -0.9));
   return g;
 };
 
@@ -276,6 +290,7 @@ const VAR = {
     g.add(mark('SS316L | SPOOL NO. SP-0108 | DN100 | HEAT NO. 26K5873-01', ro + 0.4, 18, X1, V(0, 0, 0), 0.25)); return g; }],
  ],
 };
+VAR['showcase'] = [['SFN header', M['sfn-data-centre']], ['Piping spool', M['piping-spools']], ['Header', M['headers-manifolds']], ['Strainer', M['strainers']], ['Nozzle', M['nozzles']], ['Flanges', M['flanges']]];
 for (const k in M) if (!VAR[k]) VAR[k] = [['', M[k]]];
 
 // --- viewer ---
@@ -285,7 +300,7 @@ async function init(el) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' }); } catch (e) { return; }
   if (!renderer.getContext()) return;
-  const w = el.clientWidth, h = Math.round(w * 0.66);
+  const AR = +(el.dataset.aspect || 0.66); const w = el.clientWidth, h = Math.round(w * AR);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(w, h);
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.9; renderer.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene();
@@ -318,7 +333,7 @@ async function init(el) {
   el.querySelector('.cas3d__stage').appendChild(renderer.domElement); el.classList.add('is-3d');
   let vis = true; new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(el);
   const loop = () => { requestAnimationFrame(loop); if (!vis) return; ctl.update(); renderer.render(scene, cam); }; loop();
-  window.addEventListener('resize', () => { const w2 = el.clientWidth, h2 = Math.round(w2 * 0.66); renderer.setSize(w2, h2); cam.aspect = w2 / h2; cam.updateProjectionMatrix(); });
+  window.addEventListener('resize', () => { const w2 = el.clientWidth, h2 = Math.round(w2 * AR); renderer.setSize(w2, h2); cam.aspect = w2 / h2; cam.updateProjectionMatrix(); });
 }
 const go = () => document.querySelectorAll('.cas3d[data-model]').forEach(el => {
   const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); try { init(el); } catch (e) { console.warn(e); } } }, { rootMargin: '200px' });
