@@ -3,6 +3,8 @@
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import art, photos
+photos.apply(art)
 g = {'__file__': os.path.join(HERE, 'build2.py'), '__name__': 'build2'}
 exec(compile(open(g['__file__'], encoding='utf-8').read(), g['__file__'], 'exec'), g)
 import extras, deep, gdata
@@ -11,6 +13,7 @@ urls = deep.run(b, b.OUT, g['pdata'].PRODUCTS, g['pages2'].G, gdata)
 import content
 urls += content.run(b, b.OUT)
 extras.run(b, b.OUT, g['pdata'].PRODUCTS, g['pages2'].G)
+photos.post(b.OUT)
 sm = os.path.join(b.OUT, 'sitemap.xml'); s = open(sm).read()
 open(sm, 'w').write(s.replace('</urlset>', ''.join(f'<url><loc>{b.SITE}{u}</loc></url>' for u in urls) + '</urlset>'))
 # final logo (2026-12-11): new aspect ratio
