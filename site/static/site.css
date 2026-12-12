@@ -288,7 +288,7 @@ a.card{text-decoration:none;color:inherit;display:block}
   .cas-step__num{font-size:28px;margin-bottom:6px}
 }
 
-/* ===== Kaizen-style layout pieces ===== */
+/* ===== layout pieces ===== */
 .topbar{background:var(--navy);color:#B8C6D8;font-size:12.5px;font-family:var(--sans);letter-spacing:.02em}
 .topbar__in{display:flex;justify-content:space-between;align-items:center;height:38px;gap:20px}
 .topbar a{color:#DCE5F0;text-decoration:none}.topbar a:hover{color:#fff}

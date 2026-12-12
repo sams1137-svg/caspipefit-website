@@ -1,4 +1,4 @@
-# v8: Industries page, dropdown menus, bigger footer and automatic in-text links (Kaizen-style interlinking).
+# v8: Industries page, dropdown menus, bigger footer and automatic in-text links.
 # Runs after build.py has written the site: extras.run(build_module, OUT)
 import os, re
 

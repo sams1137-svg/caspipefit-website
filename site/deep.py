@@ -1,4 +1,4 @@
-# v9: deep Kaizen-style link chains.
+# v9: deep link chains.
 #   Resources -> Flange dimensions -> Class 150 -> Weld neck -> SS 316 weld neck flanges
 # Adds type pages for every product (/products/<p>/<type>), grade x type pages for supply
 # products (/products/<p>/<type>/<grade>), class pages for flange dimensions, and links
