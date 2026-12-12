@@ -42,7 +42,7 @@ def patch(a, b):
     global src
     assert a in src, 'patch target missing: ' + a[:60]
     src = src.replace(a, b, 1)
-patch('<link rel="stylesheet" href="/assets/site.css?v=11">', '<link rel="stylesheet" href="/assets/site.css?v=11">\n<link rel="stylesheet" href="/assets/extra.css?v=9">')
+patch('<link rel="stylesheet" href="/assets/site.css?v=12">', '<link rel="stylesheet" href="/assets/site.css?v=12">\n<link rel="stylesheet" href="/assets/extra.css?v=9">')
 patch("  {a('/products', 'Products', 'products')}", "  <div class=\"dd\">{a('/products', 'Products', 'products')}<div class=\"dd__menu\">" + NAVP.replace('{', '{{').replace('}', '}}') + "</div></div>")
 i = src.index('<h4>Products</h4>\n   <ul>'); j = src.index('</ul>', i)
 src = src[:i] + '<h4>Products</h4>\n   <ul>' + FOOTP + '\n   ' + src[j:]
