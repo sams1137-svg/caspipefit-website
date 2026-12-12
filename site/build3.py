@@ -14,6 +14,8 @@ import content
 urls += content.run(b, b.OUT)
 extras.run(b, b.OUT, g['pdata'].PRODUCTS, g['pages2'].G)
 photos.post(b.OUT)
+import mega
+mega.run(b.OUT)
 sm = os.path.join(b.OUT, 'sitemap.xml'); s = open(sm).read()
 open(sm, 'w').write(s.replace('</urlset>', ''.join(f'<url><loc>{b.SITE}{u}</loc></url>' for u in urls) + '</urlset>'))
 # final logo (2026-12-11): new aspect ratio
