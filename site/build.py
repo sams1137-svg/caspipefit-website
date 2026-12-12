@@ -60,6 +60,7 @@ def header(active):
   {a('/resources', 'Resources', 'resources')}
   {a('/about', 'Company', 'about')}
   {a('/contact', 'Contact', 'contact')}
+  {a('/blog', 'Blog', 'blog')}
   <a class="btn" href="/contact">Request a quotation <span class="arr">&rarr;</span></a>
  </nav>
 </div></header>
@@ -108,7 +109,7 @@ FOOTER = f'''</main>
    </address>
   </div>
  </div>
- <div class="ftr__bot"><span>© 2026 CAS Pipefit Pvt. Ltd. · GSTIN 24AAJCC0213B2ZJ</span><span>Product drawings on this site are illustrations.</span></div>
+ <div class="ftr__bot"><span>© 2026 CAS Pipefit Pvt. Ltd. · GSTIN 24AAJCC0213B2ZJ</span><span><a href="/privacy-policy">Privacy Policy</a> · <a href="/terms">Terms of Use</a> · Product drawings on this site are illustrations.</span></div>
 </div></footer>
 <script src="/assets/site.js?v=6" defer></script>
 </body>

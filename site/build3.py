@@ -8,6 +8,8 @@ exec(compile(open(g['__file__'], encoding='utf-8').read(), g['__file__'], 'exec'
 import extras, deep, gdata
 b = g['m']
 urls = deep.run(b, b.OUT, g['pdata'].PRODUCTS, g['pages2'].G, gdata)
+import content
+urls += content.run(b, b.OUT)
 extras.run(b, b.OUT, g['pdata'].PRODUCTS, g['pages2'].G)
 sm = os.path.join(b.OUT, 'sitemap.xml'); s = open(sm).read()
 open(sm, 'w').write(s.replace('</urlset>', ''.join(f'<url><loc>{b.SITE}{u}</loc></url>' for u in urls) + '</urlset>'))
