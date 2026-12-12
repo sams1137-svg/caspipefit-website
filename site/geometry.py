@@ -231,7 +231,7 @@ def section(slug):
     dl = ''.join(f'<div><dt>{t}</dt><dd>{d}</dd></div>' for t, d in items)
     s = (f'<section class="sec sec--tint" id="geometry" style="scroll-margin-top:90px"><div class="wrap">\n'
          f' <div class="sec__head rv"><p class="num"><i>00</i> Geometry</p><h2 class="h2">Shape and key dimensions</h2></div>\n'
-         f' <div class="geo__grid rv"><figure class="geo__fig">{fn()}<figcaption>{cap}</figcaption></figure><dl class="geo__dl">{dl}</dl></div>\n'
+         f' <div class="geo__grid rv"><div class="cas3d" data-model="{slug}"><div class="cas3d__tabs" role="tablist"><button type="button" class="on" data-v="3d">3D model</button><button type="button" data-v="2d">Drawing</button></div><div class="cas3d__stage"><span class="cas3d__hint">Drag to rotate</span></div><figure class="geo__fig">{fn()}<figcaption>{cap}</figcaption></figure></div><dl class="geo__dl">{dl}</dl></div>\n'
          f'</div></section>\n')
     if slug in MAKE:
         st = MAKE[slug]
@@ -239,6 +239,9 @@ def section(slug):
         s += (f'<section class="sec"><div class="wrap">\n <div class="sec__head rv"><p class="num"><i>00</i> Manufacture</p><h2 class="h2">How it’s made</h2></div>\n'
               f' <ol class="osteps osteps--{len(st)} rv">{li}</ol>\n</div></section>\n')
     return s
+
+TABJS = ('<script>document.querySelectorAll(".cas3d__tabs button").forEach(function(b){b.onclick=function(){var w=b.closest(".cas3d");'
+         'w.classList.toggle("show-2d",b.dataset.v=="2d");w.querySelectorAll(".cas3d__tabs button").forEach(function(x){x.classList.toggle("on",x==b)})}})</script>')
 
 def run(OUT):
     for slug in GEO:
@@ -251,4 +254,5 @@ def run(OUT):
             n[0] += 1; return f'<p class="num"><i>{n[0]:02d}</i>'
         a = h.index('<main'); b = h.index('</main>')
         h = h[:a] + re.sub(r'<p class="num"><i>\d\d</i>', ren, h[a:b]) + h[b:]
+        h = h.replace('</body>', TABJS + '<script src="/assets/cas3d.js?v=1" defer></script>\n</body>', 1)
         open(p, 'w', encoding='utf-8').write(h)
