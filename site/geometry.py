@@ -254,5 +254,5 @@ def run(OUT):
             n[0] += 1; return f'<p class="num"><i>{n[0]:02d}</i>'
         a = h.index('<main'); b = h.index('</main>')
         h = h[:a] + re.sub(r'<p class="num"><i>\d\d</i>', ren, h[a:b]) + h[b:]
-        h = h.replace('</body>', TABJS + '<script src="/assets/cas3d.js?v=1" defer></script>\n</body>', 1)
+        h = h.replace('</body>', TABJS + '<script src="/assets/cas3d.js?v=2" defer></script>\n</body>', 1)
         open(p, 'w', encoding='utf-8').write(h)
