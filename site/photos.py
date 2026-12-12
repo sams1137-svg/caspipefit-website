@@ -17,7 +17,7 @@ NOTE = 'Representative image'
 
 def fig(f, alt, w, h, cls='ph'):
     return (f'<figure class="{cls}"><img src="/assets/{f}" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async">'
-            f'<figcaption>{NOTE}</figcaption></figure>')
+            '</figure>')
 
 def apply(art):
     for k, v in PH.items():
