@@ -31,17 +31,23 @@ def feat(img, title, text, href, label):
     pic = f'<img src="/assets/{img}" alt="" width="320" height="220" loading="lazy">' if img else ''
     return f'<div class="mega__feat">{pic}<b>{title}</b><p>{text}</p><a class="mega__all" href="{href}">{label} &rarr;</a></div>'
 
+def pren():
+    rows = [('304L', 19), ('316L', 24), ('2205', 35), ('2507', 42), ('S32760', 41)]
+    bars = ''.join(f'<div class="pren__r"><span>{g}</span><i style="width:{v * 2}%"></i><b>{v}</b></div>' for g, v in rows)
+    return (f'<div class="mega__feat mega__feat--pren"><b>Pitting resistance</b><p>Typical PREN (Cr + 3.3Mo + 16N). Higher resists chlorides better.</p>'
+            f'<div class="pren">{bars}</div><a class="mega__all" href="/materials#compare">Compare grades &rarr;</a></div>')
+
 def panels():
     P = {p['slug']: p for p in pdata.PRODUCTS}
     order = ['sfn-data-centre'] + [p['slug'] for p in pdata.PRODUCTS if p['slug'] != 'sfn-data-centre']
     made = [s for s in order if P[s]['made']]; sup = [s for s in order if not P[s]['made']]
     pi = lambda s: item('/products/' + s, P[s]['name'], PDESC.get(s, ''))
     prod = col('We fabricate', [pi(s) for s in made]) + col('We supply', [pi(s) for s in sup]) + \
-        feat('ph-piping-spool.webp', 'Built to your drawing', 'Spools, headers and assemblies fabricated, checked and documented in Umbergaon.', '/products', 'All products')
+        feat('mega-sfn.webp', 'SFN for data centres', 'Supply and return headers with a valve at every rack, cleaned and capped before dispatch.', '/products/sfn-data-centre', 'See SFN piping')
     import pages2
     GG = {g['slug']: g for g in pages2.G}
     mat = ''.join(col(f, [item('/materials/' + s, GG[s]['name'], d) for s, d in xs]) for f, xs in FAMS) + \
-        feat(None, 'Choosing a grade?', 'Set grades side by side on strength, corrosion resistance and typical use.', '/materials#compare', 'Compare grades')
+        pren()
     ind_items = [item('/industries#' + s, n, IDESC.get(s, '')) for s, n, *_ in extras.IND]
     ind = col('Industries we serve', ind_items[:3]) + col('&nbsp;', ind_items[3:]) + \
         feat(None, 'Your service, our fabrication', 'Send the line list and service conditions. We reply with a technical quotation.', '/contact', 'Start an enquiry')
@@ -51,7 +57,7 @@ def panels():
                          item('/resources/flange-dimensions/class-300', 'Class 300 flanges', 'Full chart, then every type')]) + \
         col('Tools', [item('/resources/weight-calculator', 'Weight calculator', 'Pipe, tube, bar and plate in kg'),
                       item('/materials#compare', 'Compare grades', 'Grades side by side')]) + \
-        feat(None, 'All resources', 'Charts and calculators our engineers use every day, free to use.', '/resources', 'View all resources')
+        feat('mega-geo.webp', 'Shape, size and 3D', 'Every product page has a labelled drawing and a 3D model you can turn.', '/products/flanges#geometry', 'Try the flange model')
     return {'/products': ('Products', prod), '/materials': ('Materials', mat), '/industries': ('Industries', ind), '/resources': ('Resources', res)}
 
 def run(OUT):

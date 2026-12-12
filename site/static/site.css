@@ -628,3 +628,6 @@ button.link{background:none;border:0;cursor:pointer;font:inherit;padding:0}
 .cas3d.is-3d.show-2d .geo__fig{display:block}
 .cas3d__hint{position:absolute;left:14px;bottom:10px;font-size:12px;color:#5B6B7E;pointer-events:none;transition:opacity .4s}
 .cas3d.is-used .cas3d__hint{opacity:0}
+.pren{margin:4px 0 16px}.pren__r{display:grid;grid-template-columns:52px 1fr 26px;align-items:center;gap:8px;font:500 12px var(--sans);color:var(--navy);padding:3px 0}
+.pren__r i{display:block;height:8px;background:linear-gradient(90deg,#9FB3CC,#012550);border-radius:4px}.pren__r b{font-weight:600;text-align:right}
+.mega__feat .pren__r b{display:block;font:600 12px var(--sans);color:var(--navy);text-align:right;line-height:1}
