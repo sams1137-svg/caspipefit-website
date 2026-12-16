@@ -175,7 +175,7 @@ GEO = {
    ('Header size', 'Chosen for the total flow through all branches, usually larger than any single branch.'),
    ('Branch pitch', 'The spacing between branches, set to match the equipment or lines they feed.'),
    ('Centre to face', 'The height from the header centreline to each branch flange face, held the same along the header.'),
-   ('Branch connection', 'Set-on, set-in, weldolet or extruded outlet, chosen for size ratio and pressure.'),
+   ('Branch connection', 'Set-on, set-in, branch outlet fitting or extruded outlet, chosen for size ratio and pressure.'),
    ('Ends', 'A flanged inlet at one end and a cap or blind flange at the other, or flanged at both ends.')]),
  'nozzles': (d_nozzle, 'Nozzle on a vessel shell', [
    ('Projection', 'The distance from the shell to the flange face, taken from the vessel drawing.'),

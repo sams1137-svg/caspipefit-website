@@ -3,13 +3,13 @@
 import os, re
 
 IND = [
- ('oil-gas', 'Oil &amp; Gas', 'Upstream, midstream and refinery piping where chlorides, sour service and high pressure demand the right alloy and full traceability.',
+ ('oil-gas', 'Oil &amp; Gas', 'Upstream, midstream and refinery piping where chlorides and high pressure demand the right alloy and full traceability. For sour service, materials are selected and certified to NACE MR0175 / ISO 15156 when the project requires it.',
   ['Produced water, seawater and firewater lines', 'Chemical injection and utility headers', 'Strainers protecting pumps and metering skids'],
   ['piping-spools', 'headers-manifolds', 'strainers', 'flanges', 'buttweld-fittings', 'pipes-tubes'], ['2205', '2507', 's32760', '625', '316']),
  ('chemical', 'Chemical &amp; Petrochemical', 'Corrosion-resistant piping for acids, solvents, chlorides and high temperatures, fabricated in stainless steel and nickel alloys.',
   ['Acid and solvent transfer lines', 'Reactor and vessel nozzles', 'Process headers and manifolds'],
   ['piping-spools', 'headers-manifolds', 'nozzles', 'strainers', 'flanges', 'buttweld-fittings', 'pipes-tubes'], ['316', 'c276', 'c22', '625', '400', '600', '2205']),
- ('pharma', 'Pharmaceutical &amp; Biotech', 'Clean, documented stainless piping for process, utility and purified water systems, built to approved drawings.',
+ ('pharma', 'Pharmaceutical &amp; Biotech', 'Clean, documented stainless piping for process, utility and purified water systems, built to approved drawings. SS 316L is used for product-contact lines; SS 304L for utilities.',
   ['Process and utility spools', 'Purified water and clean steam lines', 'Hygienic fittings and orbital-welded tube'],
   ['piping-spools', 'headers-manifolds', 'nozzles', 'pipes-tubes', 'sanitary-fittings'], ['316', '304', 'c22']),
  ('food', 'Food, Dairy &amp; Beverage', 'Hygienic stainless piping and 3-A sanitary fittings that are smooth, cleanable and easy to maintain.',
