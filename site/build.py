@@ -447,7 +447,7 @@ def contact():
    <div><label for="f-gr">Material grade</label><input id="f-gr" name="grade" placeholder="e.g. SS 316L"></div>
    <div class="full"><label for="f-msg">Requirement</label><textarea id="f-msg" name="message" required placeholder="Size, standard, quantity, delivery location"></textarea></div>
    <div class="full"><button class="btn" type="submit">Send on WhatsApp <span class="arr">&rarr;</span></button></div>
-   <p class="full note">The form opens WhatsApp with your enquiry filled in. For drawings, attach the file in the chat.</p>
+   <p class="full note">The form opens WhatsApp with your enquiry filled in. For drawings, attach the file in the chat. Drawings and specifications you send stay confidential and are used only to quote and deliver your order. We will sign an NDA on request.</p>
   </form>
  </div>
  <div class="cinfo rv">
