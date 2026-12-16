@@ -67,6 +67,7 @@ def privacy(b):
 
 <h2>5. Who we share it with</h2>
 <p>We do not sell or rent personal data. We share it only where needed for the purposes above: with our staff who handle your enquiry, transporters and logistics partners for delivery, third-party inspection agencies when your order calls for them, our bankers, auditors and professional advisers, and government authorities where the law requires it. Each receives only what it needs.</p>
+<p><strong>Your drawings and technical documents.</strong> Drawings, line lists, specifications and other technical documents you send us are treated as confidential. We use them only to quote, manufacture, inspect and deliver your order, share them only with the parties above who need them for that order, and never publish them or reuse them for anyone else. We will sign a non-disclosure agreement on request.</p>
 
 <h2>6. How long we keep it</h2>
 <p>Enquiry details are kept for as long as needed to answer and follow up, and normally not more than three years after our last contact with you. Order, invoice and quality records are kept for the period required by tax, company and contractual rules (generally eight years). After that, data is deleted or anonymised. Under the DPDP Rules, we will erase personal data once the purpose is served unless the law requires us to keep it.</p>

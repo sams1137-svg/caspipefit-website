@@ -116,6 +116,7 @@ def product_page(b, p):
 
 <section class="sec"><div class="wrap two two--top">
  <div class="rv"><p class="num"><i>07</i> Enquiry</p><h2 class="h2">What to send us</h2><hr class="rule"><p style="margin-top:24px">The more of this we have, the faster and more accurate your quotation.</p>
+  <p class="small" style="margin-top:14px">Detailed catalogues, dimension tables, tolerances and drawings for your item are shared once we have your enquiry. Drawings you send us stay confidential and are used only for your quotation and order. We will sign an NDA on request.</p>
   <div class="cta-row" style="justify-content:flex-start"><a class="btn" href="/contact">Send your enquiry <span class="arr">&rarr;</span></a><a class="btn btn--ghost" href="{b.WA}">WhatsApp</a></div></div>
  <ul class="ticks ticks--2 rv">{chk}</ul>
 </div></section>
