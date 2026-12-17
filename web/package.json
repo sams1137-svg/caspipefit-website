@@ -1,0 +1,28 @@
+{
+  "name": "caspipefit-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@astryxdesign/cli": "0.7.27",
+    "@astryxdesign/core": "0.7.27",
+    "@astryxdesign/theme-neutral": "0.7.27",
+    "@heroicons/react": "2.2.0",
+    "@stylexjs/stylex": "0.19.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@stylexjs/unplugin": "0.19.2",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "4.7.0",
+    "typescript": "7.0.2",
+    "unplugin": "2.3.11",
+    "vite": "6.4.6"
+  }
+}
