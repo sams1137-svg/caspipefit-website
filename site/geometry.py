@@ -1,7 +1,7 @@
 # Geometry and "How it's made" sections for each product page (2026-12-12). Own drawings
-# (navy line art, accent-blue dimensions) and own wording. Inserted after the Types section.
+# (navy line art, steel-grey dimensions) and own wording. Inserted after the Types section.
 import os, re, math
-N = '#012550'; A = '#00A6D6'; G = '#9AA8B8'
+N = '#002569'; A = '#6F6D6E'; G = '#AEACAD'
 
 def svg(body, h=400):
     return (f'<svg class="geo" viewBox="0 0 640 {h}" role="img" xmlns="http://www.w3.org/2000/svg" font-family="Archivo,Inter,sans-serif" font-size="13">'
@@ -72,7 +72,7 @@ def d_fittings():
 
 def d_pipe():
     cx, cy = 160, 190
-    b = f'<circle cx="{cx}" cy="{cy}" r="120" fill="#E9EEF3"/><circle cx="{cx}" cy="{cy}" r="100" fill="#fff"/>' + cl(f'M{cx-135},{cy} L{cx+135},{cy}')
+    b = f'<circle cx="{cx}" cy="{cy}" r="120" fill="#EDEBEB"/><circle cx="{cx}" cy="{cy}" r="100" fill="#fff"/>' + cl(f'M{cx-135},{cy} L{cx+135},{cy}')
     b += ext(40, 190, 40, 352) + ext(280, 190, 280, 352) + dim(40, 345, 280, 345, 'OD · outside diameter', ly=368)
     b += dim(60, 150, 260, 150, 'ID · bore', ly=140)
     b += lead(cx + 78, cy - 78, 300, 60, 'Wall thickness (schedule)', 'start')
@@ -105,7 +105,7 @@ def d_header():
 
 def d_nozzle():
     b = f'<path d="M20,330 Q320,250 620,330" stroke-width="2.4"/><path d="M20,350 Q320,270 620,350" stroke-width="2.4"/>'
-    b += '<path d="M220,286 Q320,262 420,286" stroke-width="10" stroke="#C9D3E0"/><path d="M220,281 Q320,257 420,281 M220,291 Q320,267 420,291" stroke-width="1.2"/>'
+    b += '<path d="M220,286 Q320,262 420,286" stroke-width="10" stroke="#D1CDCC"/><path d="M220,281 Q320,257 420,281 M220,291 Q320,267 420,291" stroke-width="1.2"/>'
     b += '<path d="M292,272 L292,150 L280,135 L280,118 M348,272 L348,150 L360,135 L360,118"/><rect x="250" y="100" width="140" height="18"/>' + cl('M320,300 L320,80')
     b += weld(292, 272) + weld(348, 272) + weld(292, 150)
     b += ext(390, 100, 480, 100) + ext(350, 290, 480, 290) + dim(470, 100, 470, 290, '', ly=0) + txt(478, 200, 'Projection', 'start', A) + txt(478, 216, 'shell to flange face', 'start', A, 500)
@@ -127,7 +127,7 @@ def d_strainer():
 def d_sanitary():
     b = '<path d="M40,170 L262,170 M40,230 L262,230 M378,170 L600,170 M378,230 L600,230"/>'
     b += '<path d="M262,170 L272,140 L314,140 L314,260 L272,260 L262,230"/><path d="M378,170 L368,140 L326,140 L326,260 L368,260 L378,230"/>'
-    b += f'<rect x="314" y="150" width="12" height="100" fill="#C9D3E0" stroke="{N}" stroke-width="1.2"/>'
+    b += f'<rect x="314" y="150" width="12" height="100" fill="#D1CDCC" stroke="{N}" stroke-width="1.2"/>'
     b += '<path d="M250,132 L262,120 L378,120 L390,132 M250,268 L262,280 L378,280 L390,268" stroke-width="2.6"/>' + cl('M28,200 L612,200')
     b += ext(40, 170, 20 + 0, 170)[:0] + dim(70, 170, 70, 230, '', ly=0) + txt(80, 205, 'Tube OD', 'start', A)
     b += ext(420, 140, 470, 140) + ext(420, 260, 470, 260) + dim(460, 140, 460, 260, '', ly=0) + txt(468, 205, 'Ferrule OD', 'start', A)
@@ -136,8 +136,8 @@ def d_sanitary():
     return svg(b)
 
 def d_sfn():
-    b = f'<rect x="30" y="120" width="90" height="180" fill="#E9EEF3"/>' + txt(75, 215, 'CDU', 'middle')
-    b += '<path d="M120,150 L610,150" stroke-width="3"/><path d="M120,270 L610,270" stroke-width="3" stroke="#5B7BA6"/>'
+    b = f'<rect x="30" y="120" width="90" height="180" fill="#EDEBEB"/>' + txt(75, 215, 'CDU', 'middle')
+    b += '<path d="M120,150 L610,150" stroke-width="3"/><path d="M120,270 L610,270" stroke-width="3" stroke="#93908B"/>'
     for x in (200, 290, 380, 470, 560):
         b += f'<rect x="{x-25}" y="185" width="50" height="50" rx="2"/><path d="M{x-8},150 L{x-8},185 M{x+8},235 L{x+8},270" stroke-width="1.6"/>'
         b += f'<path d="M{x-14},163 L{x-2},171 L{x-2},163 L{x-14},171 Z" fill="{N}" stroke-width="1"/>'
@@ -254,5 +254,5 @@ def run(OUT):
             n[0] += 1; return f'<p class="num"><i>{n[0]:02d}</i>'
         a = h.index('<main'); b = h.index('</main>')
         h = h[:a] + re.sub(r'<p class="num"><i>\d\d</i>', ren, h[a:b]) + h[b:]
-        h = h.replace('</body>', TABJS + '<script src="/assets/cas3d.js?v=4" defer></script>\n</body>', 1)
+        h = h.replace('</body>', TABJS + '<script src="/assets/cas3d.js?v=5" defer></script>\n</body>', 1)
         open(p, 'w', encoding='utf-8').write(h)
