@@ -30,12 +30,12 @@ def head(title, desc, path):
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
 <meta property="og:image" content="{SITE}/assets/cas-logo.webp">
-<meta name="theme-color" content="#012550">
+<meta name="theme-color" content="#002569">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=15">
+<link rel="stylesheet" href="/assets/site.css?v=16">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -167,18 +167,18 @@ def steps_circle():
  <div class="cas-steps__grid">
   <div class="cas-steps__circle" aria-hidden="true">
    <svg viewBox="0 0 440 440">
-    <circle cx="220" cy="220" r="200" fill="none" stroke="#DCE3EA" stroke-width="1"/>
-    <circle cx="220" cy="220" r="160" fill="none" stroke="#DCE3EA" stroke-width="1" stroke-dasharray="2 6"/>
-    <circle class="arc" cx="220" cy="220" r="200" fill="none" stroke="#012550" stroke-width="1.5" transform="rotate(-135 220 220)"/>
+    <circle cx="220" cy="220" r="200" fill="none" stroke="#E3E1E0" stroke-width="1"/>
+    <circle cx="220" cy="220" r="160" fill="none" stroke="#E3E1E0" stroke-width="1" stroke-dasharray="2 6"/>
+    <circle class="arc" cx="220" cy="220" r="200" fill="none" stroke="#002569" stroke-width="1.5" transform="rotate(-135 220 220)"/>
     <g class="chev" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-     <path d="M216 14 L224 20 L216 26" stroke="#012550"/><path d="M414 216 L420 224 L426 216" stroke="#012550"/>
-     <path d="M224 414 L216 420 L224 426" stroke="#012550"/><path d="M14 224 L20 216 L26 224" stroke="#93908B"/>
+     <path d="M216 14 L224 20 L216 26" stroke="#002569"/><path d="M414 216 L420 224 L426 216" stroke="#002569"/>
+     <path d="M224 414 L216 420 L224 426" stroke="#002569"/><path d="M14 224 L20 216 L26 224" stroke="#93908B"/>
     </g>
-    <g font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="19" fill="#012550" text-anchor="middle">
-     <g class="node n1"><circle cx="78.6" cy="78.6" r="22" fill="#fff" stroke="#012550" stroke-width="1.5"/><text x="78.6" y="85">01</text></g>
-     <g class="node n2"><circle cx="361.4" cy="78.6" r="22" fill="#fff" stroke="#012550" stroke-width="1.5"/><text x="361.4" y="85">02</text></g>
-     <g class="node n3"><circle cx="361.4" cy="361.4" r="22" fill="#fff" stroke="#012550" stroke-width="1.5"/><text x="361.4" y="368">03</text></g>
-     <g class="node n4"><circle cx="78.6" cy="361.4" r="22" fill="#012550" stroke="#012550" stroke-width="1.5"/><text x="78.6" y="368" fill="#fff">04</text></g>
+    <g font-family="Cormorant Garamond, Georgia, serif" font-weight="700" font-size="19" fill="#002569" text-anchor="middle">
+     <g class="node n1"><circle cx="78.6" cy="78.6" r="22" fill="#fff" stroke="#002569" stroke-width="1.5"/><text x="78.6" y="85">01</text></g>
+     <g class="node n2"><circle cx="361.4" cy="78.6" r="22" fill="#fff" stroke="#002569" stroke-width="1.5"/><text x="361.4" y="85">02</text></g>
+     <g class="node n3"><circle cx="361.4" cy="361.4" r="22" fill="#fff" stroke="#002569" stroke-width="1.5"/><text x="361.4" y="368">03</text></g>
+     <g class="node n4"><circle cx="78.6" cy="361.4" r="22" fill="#002569" stroke="#002569" stroke-width="1.5"/><text x="78.6" y="368" fill="#fff">04</text></g>
     </g>
    </svg>
    <div class="cas-steps__centre"><div class="cas-steps__big">4</div><div class="cas-steps__small">Steps</div><div class="cas-steps__flow">enquiry &rarr; dispatch</div></div>
@@ -194,7 +194,7 @@ def steps_circle():
 
 def band(title, text, note=True):
     n = '<p class="band__note">Send a drawing or line list · We reply with a technical quotation</p>' if note else ''
-    return f'''<section class="band grid-bg" style="background-color:#012550"><div class="wrap">
+    return f'''<section class="band grid-bg" style="background-color:#002569"><div class="wrap">
  <h2>{title}</h2><p>{text}</p>
  <div class="cta-row"><a class="btn btn--light" href="/contact">Request a quotation <span class="arr">&rarr;</span></a><a class="btn btn--line-light" href="{WA}">WhatsApp us</a></div>
  {n}
@@ -311,7 +311,7 @@ def home():
 def about():
     PLIST = ''.join(f'<a class="pitem" href="{h}"><span class="pitem__n">{k+1:02d}</span><h3>{n}</h3></a>' for k, (n, h) in enumerate([('Piping Spools', '/products/piping-spools'), ('Headers', '/products/headers-manifolds'), ('Nozzles', '/products/nozzles'), ('Strainers', '/products/strainers'), ('Flanges', '/products/flanges'), ('Buttweld Fittings', '/products/buttweld-fittings'), ('Stainless Steel Pipes &amp; Tubes', '/products/pipes-tubes'), ('3-A Sanitary Fittings', '/products/sanitary-fittings')]))
     return head('About CAS Pipefit | Stainless Steel Spool Manufacturer', 'CAS Pipefit makes stainless steel piping spools, headers and prefab assemblies with forward-integrated fabrication for industrial and data centre projects.', '/about') + header('about') + f'''
-<section class="phero grid-bg" style="background-color:#012550"><div class="wrap">
+<section class="phero grid-bg" style="background-color:#002569"><div class="wrap">
  <div class="crumbs"><a href="/">Home</a> &nbsp;/&nbsp; About Us</div>
  <p class="eyebrow">About Us</p>
  <h1>Built on Experience. Driven by Engineering. Focused on Forward Integration.</h1>
@@ -323,7 +323,7 @@ def about():
   <p>Our team brings more than four decades of collective industry experience in materials, fabrication and project execution. We understand the practical challenges industrial customers face, and we build dependable solutions around their technical and project requirements.</p>
   <p>We work with industrial customers, project contractors and EPC companies in the pharmaceutical, chemical and process industries. Our focus is product quality, manufacturing precision and reliable project execution.</p>
  </div>
- <div class="rv" style="text-align:center"><img src="/assets/cas-logo.webp" alt="CAS Pipefit pipe logo" width="420" height="143" style="width:100%;height:auto;filter:drop-shadow(0 24px 24px rgba(1,37,80,.16))"></div>
+ <div class="rv" style="text-align:center"><img src="/assets/cas-logo.webp" alt="CAS Pipefit pipe logo" width="420" height="143" style="width:100%;height:auto;filter:drop-shadow(0 24px 24px rgba(0,37,105,.16))"></div>
 </div></section>
 <div class="wrap"><div class="stats">
  <div class="stat"><div class="stat__n">2021</div><div class="stat__l">Established</div></div>
@@ -421,7 +421,7 @@ def about():
  <p>Industrial piping demands ever more precision manufacturing, integrated solutions and dependable project execution. CAS Pipefit is building its capabilities to meet that demand, combining strong product knowledge with advanced manufacturing and a wider range of fabrication and assembly.</p>
  <p>We are committed to delivering more than individual piping products. CAS Pipefit is a manufacturing partner built on trust. We stand by our customers as a committed partner, from product requirements through fabrication to complete engineered piping assemblies.</p>
 </div></section>
-''' + '''<section class="band grid-bg" style="background-color:#012550"><div class="wrap">
+''' + '''<section class="band grid-bg" style="background-color:#002569"><div class="wrap">
  <h2>Trust is our value. Excellence is our promise.</h2><br>
  <div class="cta-row"><a class="btn btn--light" href="/contact">Contact Us</a><a class="btn btn--line-light" href="/contact">Send Your Drawing</a></div>
 </div></section>''' + FOOTER
@@ -429,7 +429,7 @@ def about():
 # ---------------- CONTACT ----------------
 def contact():
     return head('Contact | CAS Pipefit', 'Contact CAS Pipefit for piping spools, headers and fabricated assemblies. Works in Umbergaon, Gujarat; head office in Mumbai.', '/contact') + header('contact') + f'''
-<section class="phero grid-bg" style="background-color:#012550"><div class="wrap">
+<section class="phero grid-bg" style="background-color:#002569"><div class="wrap">
  <div class="crumbs"><a href="/">Home</a> &nbsp;/&nbsp; Contact</div>
  <p class="eyebrow">Contact</p>
  <h1>Request a quotation</h1>

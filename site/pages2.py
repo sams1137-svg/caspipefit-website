@@ -30,7 +30,7 @@ def tbl(head, rows, cls='tbl'):
     return f'<div class="scroll"><table class="{cls}"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 
 def phero(b, crumb, eyebrow, h1, lead, extra=''):
-    return f'''<section class="phero grid-bg" style="background-color:#012550"><div class="wrap">
+    return f'''<section class="phero grid-bg" style="background-color:#002569"><div class="wrap">
  {crumb}<p class="eyebrow">{eyebrow}</p><h1>{h1}</h1><p>{lead}</p>{extra}
 </div></section>'''
 
@@ -73,7 +73,7 @@ def product_page(b, p):
     inds = ['Oil &amp; Gas', 'Chemical &amp; Petrochemical', 'Pharmaceutical', 'Food &amp; Dairy', 'Process &amp; EPC', 'Data Centre Cooling']
     ld = {'@context': 'https://schema.org', '@type': 'Product', 'name': plain, 'description': p['lead'].replace('&amp;', '&'), 'brand': {'@type': 'Brand', 'name': 'CAS Pipefit'}, 'manufacturer': {'@type': 'Organization', 'name': 'CAS Pipefit Pvt. Ltd.'}}
     return b.head(f'{plain} | Stainless Steel {plain} Manufacturer, India | CAS Pipefit'.replace('&', '&amp;'), p['lead'][:155], '/products/' + p['slug']) + b.header('products') + f'''
-<section class="phero phero--split grid-bg" style="background-color:#012550"><div class="wrap">
+<section class="phero phero--split grid-bg" style="background-color:#002569"><div class="wrap">
  <div>{crumbs(('/products', 'Products'), (None, p['name']))}
   <p class="eyebrow">{'Manufacturer · Umbergaon, India' if p['made'] else 'Supply · with EN 10204 3.1'}</p>
   <h1>{p['title']}</h1><p>{p['lead']}</p>
@@ -179,7 +179,7 @@ def grade_page(b, g):
     gf = g['faq'] + [('Do you supply certificates for this grade?', f'Yes. Every {g["name"]} item is supplied with EN 10204 3.1 inspection certificates and traced by heat number from the mill certificate to the finished spool.')]
     plain = g['name']
     return b.head(f'{plain} Pipe, Fittings &amp; Spools | Chemical Composition &amp; Properties | CAS Pipefit', f'{plain} (UNS {g["uns"]}, W.Nr. {g["wnr"]}): chemical composition, mechanical properties, equivalents and specifications. Spools, pipe, fittings and flanges from CAS Pipefit.', '/materials/' + g['slug']) + b.header('materials') + f'''
-<section class="phero grid-bg" style="background-color:#012550"><div class="wrap gh">
+<section class="phero grid-bg" style="background-color:#002569"><div class="wrap gh">
  <div>{crumbs(('/materials', 'Materials'), (None, plain))}
   <p class="eyebrow">{fam}</p><h1>{plain}</h1><p>{g['about']}</p>
   <div class="cta-row"><a class="btn btn--light" href="/contact">Request {plain} <span class="arr">&rarr;</span></a></div></div>

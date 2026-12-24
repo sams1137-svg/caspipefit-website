@@ -93,13 +93,13 @@ HERO = '''<svg viewBox="0 0 900 640" fill="none" stroke="#fff" stroke-linecap="r
  <path d="M120 420 H470 Q560 420 560 330 V150"/>
  <path d="M120 480 H470 Q620 480 620 330 V150"/>
  <path d="M560 330 V420 M620 330 V480" opacity="0"/>
- <rect x="104" y="398" width="16" height="104" rx="2" fill="#00193A"/><rect x="92" y="398" width="12" height="104" rx="2" fill="#00193A"/>
- <rect x="538" y="134" width="104" height="16" rx="2" fill="#00193A"/><rect x="538" y="122" width="104" height="12" rx="2" fill="#00193A"/>
+ <rect x="104" y="398" width="16" height="104" rx="2" fill="#032250"/><rect x="92" y="398" width="12" height="104" rx="2" fill="#032250"/>
+ <rect x="538" y="134" width="104" height="16" rx="2" fill="#032250"/><rect x="538" y="122" width="104" height="12" rx="2" fill="#032250"/>
  <path d="M470 480 V560 M500 480 V560" />
- <rect x="456" y="560" width="58" height="12" rx="2" fill="#00193A"/>
- <path d="M300 420 H330 V480 H300 Z" fill="#012550"/>
+ <rect x="456" y="560" width="58" height="12" rx="2" fill="#032250"/>
+ <path d="M300 420 H330 V480 H300 Z" fill="#002569"/>
  <path d="M700 300 H820 M700 340 H820"/>
- <rect x="684" y="278" width="16" height="84" rx="2" fill="#00193A"/><rect x="820" y="278" width="16" height="84" rx="2" fill="#00193A"/>
+ <rect x="684" y="278" width="16" height="84" rx="2" fill="#032250"/><rect x="820" y="278" width="16" height="84" rx="2" fill="#032250"/>
 </g>
 <g stroke-width="1" opacity=".45" stroke-dasharray="3 6">
  <path d="M60 450 H900"/><path d="M590 90 V600"/>
@@ -108,7 +108,7 @@ HERO = '''<svg viewBox="0 0 900 640" fill="none" stroke="#fff" stroke-linecap="r
  <path d="M120 540 V600 M560 540 V600"/><path d="M120 590 H560"/><path d="M130 584 L120 590 L130 596 M550 584 L560 590 L550 596"/>
  <path d="M760 150 H840 M760 420 H840"/><path d="M830 150 V420"/><path d="M824 160 L830 150 L836 160 M824 410 L830 420 L836 410"/>
 </g>
-<g fill="#9FB3CC" stroke="none" font-family="Archivo,Arial,sans-serif" font-size="13" letter-spacing="2">
+<g fill="#AEACAD" stroke="none" font-family="Archivo,Arial,sans-serif" font-size="13" letter-spacing="2">
  <text x="300" y="582">L = 1450</text>
  <text x="846" y="290" transform="rotate(90 846 290)">H = 900</text>
  <text x="140" y="380">SPL-01 · SS 316L · 6"</text>
@@ -120,14 +120,14 @@ ASSEMBLY = '''<svg viewBox="0 0 600 420" fill="none" stroke="#fff" stroke-lineca
 <g opacity=".08" stroke-width="1">''' + ''.join(f'<path d="M0 {y} H600"/>' for y in range(0, 421, 30)) + ''.join(f'<path d="M{x} 0 V420"/>' for x in range(0, 601, 30)) + '''</g>
 <g stroke-width="2">
  <path d="M60 230 H250 M60 270 H250"/>
- <rect x="250" y="200" width="14" height="100" rx="2" fill="#00193A"/>
- <rect x="268" y="200" width="6" height="100" fill="#012550" stroke="#9FB3CC"/>
- <rect x="278" y="200" width="14" height="100" rx="2" fill="#00193A"/>
+ <rect x="250" y="200" width="14" height="100" rx="2" fill="#032250"/>
+ <rect x="268" y="200" width="6" height="100" fill="#002569" stroke="#AEACAD"/>
+ <rect x="278" y="200" width="14" height="100" rx="2" fill="#032250"/>
  <path d="M292 230 H420 Q460 230 460 190 V90 M292 270 H420 Q500 270 500 190 V90"/>
- <rect x="430" y="76" width="100" height="14" rx="2" fill="#00193A"/>
- <path d="M246 212 H296 M246 288 H296" stroke-width="3" stroke="#C0C0C0"/>
- <rect x="46" y="200" width="14" height="100" rx="2" fill="#00193A"/>
+ <rect x="430" y="76" width="100" height="14" rx="2" fill="#032250"/>
+ <path d="M246 212 H296 M246 288 H296" stroke-width="3" stroke="#AEACAD"/>
+ <rect x="46" y="200" width="14" height="100" rx="2" fill="#032250"/>
 </g>
 <g stroke-width="1" opacity=".6" stroke-dasharray="3 6"><path d="M271 160 V340"/></g>
-<g fill="#9FB3CC" stroke="none" font-family="Archivo,Arial,sans-serif" font-size="12" letter-spacing="2"><text x="282" y="360">FIT-UP · BOLT · CONNECT</text></g>
+<g fill="#AEACAD" stroke="none" font-family="Archivo,Arial,sans-serif" font-size="12" letter-spacing="2"><text x="282" y="360">FIT-UP · BOLT · CONNECT</text></g>
 </svg>'''

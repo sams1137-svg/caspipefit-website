@@ -39,7 +39,7 @@ def industries_page(b, PD, G):
  <div class="rv"><h3 class="h3">Products for {n.lower()}</h3><div class="chips">{pl}</div><h3 class="h3" style="margin-top:36px">Typical grades</h3><div class="chips">{gl}</div>
  <p class="small" style="margin-top:28px"><a class="link" href="/contact">Discuss your {n.lower()} project &rarr;</a></p></div>
 </div></section>'''
-    return b.head('Industries | Piping Spools for Oil &amp; Gas, Chemical, Pharma, Food &amp; Data Centres | CAS Pipefit', 'CAS Pipefit supplies piping spools, headers, nozzles, strainers, flanges, fittings, pipes and tubes to oil & gas, chemical, pharmaceutical, food, EPC and data centre projects.', '/industries') + b.header('industries') + f'''<section class="phero grid-bg" style="background-color:#012550"><div class="wrap">
+    return b.head('Industries | Piping Spools for Oil &amp; Gas, Chemical, Pharma, Food &amp; Data Centres | CAS Pipefit', 'CAS Pipefit supplies piping spools, headers, nozzles, strainers, flanges, fittings, pipes and tubes to oil & gas, chemical, pharmaceutical, food, EPC and data centre projects.', '/industries') + b.header('industries') + f'''<section class="phero grid-bg" style="background-color:#002569"><div class="wrap">
  <div class="crumbs"><a href="/">Home</a> &nbsp;/&nbsp; Industries</div><p class="eyebrow">Industries</p><h1>Serving every industry that runs on pipe</h1>
  <p>The same fabrication discipline, applied to the service conditions of each sector. Pick your industry to see the products and grades we supply for it.</p>
 </div></section>

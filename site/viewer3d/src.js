@@ -7,7 +7,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 const SEG = 96;
 const steel = () => new THREE.MeshPhysicalMaterial({ color: 0xc9ccd0, metalness: 1, roughness: 0.26, clearcoat: 0.2, clearcoatRoughness: 0.5, side: THREE.DoubleSide });
 const steelDark = () => new THREE.MeshPhysicalMaterial({ color: 0xa9adb3, metalness: 1, roughness: 0.42, side: THREE.DoubleSide });
-const navy = () => new THREE.MeshPhysicalMaterial({ color: 0x012550, metalness: 0.2, roughness: 0.45, clearcoat: 0.6 });
+const navy = () => new THREE.MeshPhysicalMaterial({ color: 0x002569, metalness: 0.2, roughness: 0.45, clearcoat: 0.6 });
 
 // --- primitives (Y is the axis) ---
 function lathe(pts, seg = SEG) { return new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg); }
@@ -307,7 +307,7 @@ async function init(el) {
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.0).texture;
   const key = new THREE.DirectionalLight(0xffffff, 0.6); key.position.set(300, 600, 400); scene.add(key);
   const cv = document.createElement('canvas'); cv.width = cv.height = 128; const cx = cv.getContext('2d');
-  const gr = cx.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, 'rgba(1,37,80,.28)'); gr.addColorStop(1, 'rgba(1,37,80,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 128, 128);
+  const gr = cx.createRadialGradient(64, 64, 4, 64, 64, 64); gr.addColorStop(0, 'rgba(78,74,73,.28)'); gr.addColorStop(1, 'rgba(78,74,73,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 128, 128);
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false })); sh.rotation.x = -Math.PI / 2; scene.add(sh);
   const cam = new THREE.PerspectiveCamera(30, w / h, 1, 100000);
   const ctl = new OrbitControls(cam, renderer.domElement); ctl.enableZoom = false; ctl.enablePan = false; ctl.enableDamping = true; ctl.autoRotate = true; ctl.autoRotateSpeed = 1.2;
