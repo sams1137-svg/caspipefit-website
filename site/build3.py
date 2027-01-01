@@ -48,7 +48,7 @@ for name, m in MEDIA.items():
     open(os.path.join(b.OUT, 'assets', name), 'wb').write(d)
 VID = ('<div class="khero__art khero__vid" role="img" aria-label="CAS logo assembling from pipes, flanges and a valve">'
        '<canvas id="heroCv" width="960" height="540"></canvas>'
-       '<img id="heroImg" src="/assets/cas-logo-anim-poster.webp" alt="" width="1280" height="720" hidden></div>'
+       '<img id="heroImg" src="/assets/cas-logo-anim-poster.webp?v=4" alt="" width="1280" height="720" hidden></div>'
        '<script>' + open(os.path.join(HERE, 'herovid.js'), encoding='utf-8').read() + '</script>')
 CSS = ('<style>.khero__vid{opacity:1;width:46%;max-width:760px;right:1%;top:44%;'
        '-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 8%,#000 90%,transparent);-webkit-mask-composite:source-in;'
