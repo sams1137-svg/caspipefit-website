@@ -23,7 +23,7 @@ var v=document.createElement('video');
 v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.setAttribute('preload','auto');
 v.muted=true;v.defaultMuted=true;v.playsInline=true;
 v.style.cssText='position:absolute;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1';
-v.src='/assets/cas-logo-anim.mp4?v=4';box.appendChild(v);
+v.src='/assets/cas-logo-anim.mp4?v=5';box.appendChild(v);
 var drawn=false,raf=0,bad=false;
 function draw(){if(bad||v.readyState<2)return;
  try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,v);}catch(e){bad=true;showImg();return;}
