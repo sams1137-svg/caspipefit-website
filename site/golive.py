@@ -40,6 +40,9 @@ def run(out):
     h = re.sub(r'<title>.*?</title>', '<title>Page not found | CAS Pipefit</title>', h, flags=re.S)
     h = re.sub(r'<link rel="canonical"[^>]*>\n?|<meta (?:name="description"|property="og:)[^>]*>\n?|<script type="application/ld\+json">.*?</script>\n?', '', h, flags=re.S)
     h = h.replace('</head>', '<meta name="robots" content="noindex">\n</head>', 1)
+    # Temporary (2027-01-02): the caspipefit.com redirect rule sends visitors to the literal address "/*".
+    # Send only those to the homepage. Remove once that Cloudflare rule is corrected.
+    h = h.replace('<head>', "<head>\n<script>if(/^\\/(\\*|%2A)$/i.test(location.pathname))location.replace('/')</script>", 1)
     open(os.path.join(out, '404.html'), 'w', encoding='utf-8').write(h)
     lines = [f'{o}{s} {n} 301' for o, n in OLD for s in ('', '/')]
     open(os.path.join(out, '_redirects'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
