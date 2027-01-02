@@ -2,7 +2,10 @@
 # 1. main pages saved as about.html, not about/index.html, so /about opens without a hop to /about/
 # 2. 404.html, so a wrong address shows "Page not found" with a real 404 status, not the homepage
 # 3. _redirects, so old WordPress addresses go to the matching new page
+# 4. Google Search Console ownership tag on the homepage (company account); keep it, or access is lost
 import os, re
+
+GOOGLE = 'M_-y-TUe51AtOUpQ4fwtq55HwVwjoCMAOQ99uTQmoyg'
 
 HUBS = ['about', 'contact', 'products', 'materials', 'resources']
 
@@ -40,3 +43,6 @@ def run(out):
     open(os.path.join(out, '404.html'), 'w', encoding='utf-8').write(h)
     lines = [f'{o}{s} {n} 301' for o, n in OLD for s in ('', '/')]
     open(os.path.join(out, '_redirects'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+    p = os.path.join(out, 'index.html')
+    h = open(p, encoding='utf-8').read()
+    open(p, 'w', encoding='utf-8').write(h.replace('</title>', f'</title>\n<meta name="google-site-verification" content="{GOOGLE}">', 1))
