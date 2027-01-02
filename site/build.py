@@ -187,7 +187,7 @@ def steps_circle():
    <li class="cas-step"><div class="cas-step__num">01</div><span class="cas-step__bar"></span><h3 class="cas-step__h">Share your requirement</h3><p class="cas-step__p">Material grade, size, standard and quantity, through our enquiry form, email or WhatsApp.</p></li>
    <li class="cas-step"><div class="cas-step__num">02</div><span class="cas-step__bar"></span><h3 class="cas-step__h">Technical quotation</h3><p class="cas-step__p">A clear offer confirming specification, scope of supply and test certification.</p></li>
    <li class="cas-step"><div class="cas-step__num">03</div><span class="cas-step__bar"></span><h3 class="cas-step__h">Fabrication &amp; testing</h3><p class="cas-step__p">Fabricated at our Umbergaon facility to the specified standard and tested against it.</p></li>
-   <li class="cas-step"><div class="cas-step__num">04</div><span class="cas-step__bar"></span><h3 class="cas-step__h">Dispatch with documents</h3><p class="cas-step__p">Delivered with EN 10204 3.1 certificates and complete documentation.</p></li>
+   <li class="cas-step"><div class="cas-step__num">04</div><span class="cas-step__bar"></span><h3 class="cas-step__h">Dispatch with documents</h3><p class="cas-step__p">Delivered with certificates and complete documentation.</p></li>
   </ol>
  </div>
 </div>'''
@@ -204,7 +204,7 @@ def band(title, text, note=True):
 def home():
     ticker_items = ''.join(f'<span>{x}</span>' for x in ['SS 304 / 304L', 'SS 316 / 316L', 'Duplex 2205', 'Super Duplex 2507', 'UNS S32760', 'Alloy 600', 'Alloy 625', 'Alloy 400', 'Alloy C276', 'Alloy C22', '½" to 48" pipe sizes', 'Manual &amp; orbital TIG'])
     trust = ''.join([
-        trust_item('doc', 'EN 10204 3.1', 'Certificates with every dispatch', '/#quality'),
+        trust_item('doc', 'Certificates', 'With every dispatch', '/#quality'),
         trust_item('ruler', 'Linear checking', 'Dimensions verified to drawing', '/#quality'),
         trust_item('clock', '40+ years', 'Collective industry experience', '/about'),
         trust_item('pin', 'Made in Umbergaon', 'Valsad, Gujarat, India', '/contact'),
@@ -284,7 +284,7 @@ def home():
 <section class="sec" id="quality"><div class="wrap two two--top">
  <div class="rv"><p class="num"><i>05</i> Quality</p><h2 class="h2">Quality is built in, not inspected in</h2><hr class="rule"><p style="margin-top:24px">We verify materials, control dimensions, monitor welding quality, and inspect and test at the relevant stages of production. Every dispatch carries complete documentation.</p></div>
  <ul class="certs rv">
-  <li><b>EN 10204 3.1</b><span>Inspection certificates with every delivery.</span></li>
+  <li><b>Certificates</b><span>Inspection certificates with every dispatch.</span></li>
   <li><b>Material traceability</b><span>Materials verified and traced from mill certificate to finished spool.</span></li>
   <li><b>Inspection &amp; NDT</b><span>Inspection and non-destructive testing to the project's requirements.</span></li>
   <li><b>Linear checking</b><span>Dimensional and alignment checks against approved drawings.</span></li>

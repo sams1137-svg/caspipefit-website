@@ -46,7 +46,7 @@ def products_hub(b):
  <div class="pcards rv">{''.join(card(p) for p in made)}</div>
 </div></section>
 <section class="sec sec--tint" id="supply"><div class="wrap">
- <div class="sec__head sec__head--row rv"><div><p class="num"><i>02</i> Supply range</p><h2 class="h2">Flanges, fittings, pipes &amp; tubes</h2></div><p>Supplied loose or built into your spools, in the same grades, with EN 10204 3.1 certificates.</p></div>
+ <div class="sec__head sec__head--row rv"><div><p class="num"><i>02</i> Supply range</p><h2 class="h2">Flanges, fittings, pipes &amp; tubes</h2></div><p>Supplied loose or built into your spools, in the same grades, with certificates.</p></div>
  <div class="pcards rv">{''.join(card(p) for p in sup)}</div>
 </div></section>
 <section class="sec" id="materials"><div class="wrap">
@@ -75,7 +75,7 @@ def product_page(b, p):
     return b.head(f'{plain} | Stainless Steel {plain} Manufacturer, India | CAS Pipefit'.replace('&', '&amp;'), p['lead'][:155], '/products/' + p['slug']) + b.header('products') + f'''
 <section class="phero phero--split grid-bg" style="background-color:#002569"><div class="wrap">
  <div>{crumbs(('/products', 'Products'), (None, p['name']))}
-  <p class="eyebrow">{'Manufacturer · Umbergaon, India' if p['made'] else 'Supply · with EN 10204 3.1'}</p>
+  <p class="eyebrow">{'Manufacturer · Umbergaon, India' if p['made'] else 'Supply · with certificates'}</p>
   <h1>{p['title']}</h1><p>{p['lead']}</p>
   <div class="cta-row"><a class="btn btn--light" href="/contact">Request a quotation <span class="arr">&rarr;</span></a><a class="btn btn--line-light" href="#glance">See the range</a></div>
  </div>
@@ -176,7 +176,7 @@ def grade_page(b, g):
     apps = ''.join(f'<li>{a}</li>' for a in g['apps'])
     rel = ''.join(f'<a class="gtile" href="/materials/{x["slug"]}"><small>{FAM[x["fam"]][0]}</small><b>{x["name"]}</b><span>PREN {x["pren"]}</span></a>' for x in G if x is not g and x['fam'] == g['fam'])
     spools = ''.join(f'<a class="chip" href="/products/{p["slug"]}">{p["name"]}</a>' for p in PD if p['made'] and not (p['slug'] == 'sfn-data-centre' and g['slug'] not in ('304', '316')))
-    gf = g['faq'] + [('Do you supply certificates for this grade?', f'Yes. Every {g["name"]} item is supplied with EN 10204 3.1 inspection certificates and traced by heat number from the mill certificate to the finished spool.')]
+    gf = g['faq'] + [('Do you supply certificates for this grade?', f'Yes. Every {g["name"]} item is supplied with inspection certificates and traced by heat number from the mill certificate to the finished spool.')]
     plain = g['name']
     return b.head(f'{plain} Pipe, Fittings &amp; Spools | Chemical Composition &amp; Properties | CAS Pipefit', f'{plain} (UNS {g["uns"]}, W.Nr. {g["wnr"]}): chemical composition, mechanical properties, equivalents and specifications. Spools, pipe, fittings and flanges from CAS Pipefit.', '/materials/' + g['slug']) + b.header('materials') + f'''
 <section class="phero grid-bg" style="background-color:#002569"><div class="wrap gh">
@@ -215,7 +215,7 @@ def grade_page(b, g):
  <div class="sec__head rv"><p class="num"><i>07</i> Related</p><h2 class="h2">Similar grades to consider</h2></div>
  <div class="gtiles rv">{rel}</div><div class="cta-row" style="justify-content:flex-start"><a class="link" href="/materials#compare">Compare grades side by side &rarr;</a></div>
 </div></section>
-{faq(gf)}{faq_ld(gf)}''' + b.band(f'Get a price for {plain}', 'Pipe, fittings, flanges or fabricated spools, with EN 10204 3.1 certificates.') + b.FOOTER
+{faq(gf)}{faq_ld(gf)}''' + b.band(f'Get a price for {plain}', 'Pipe, fittings, flanges or fabricated spools, with certificates.') + b.FOOTER
 
 # ---------------- RESOURCES ----------------
 def kgm(od, t, d=8.0): return math.pi * t * (od - t) * d / 1000

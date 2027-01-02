@@ -77,7 +77,7 @@ TERMS = (T(['Super Duplex 2507', 'super duplex 2507', 'SS 2507', '2507'], '/mate
  T(['flanges', 'flange'], '/products/flanges', True) + T(['pipes and tubes', 'pipes &amp; tubes', 'pipe and tube'], '/products/pipes-tubes', True) +
  T(['3-A sanitary fittings', 'sanitary fittings'], '/products/sanitary-fittings', True) + T(['Secondary Fluid Network', 'SFN'], '/products/sfn-data-centre') +
  T(['ASME B16.5'], '/resources/flange-dimensions') + T(['ASME B36.19M', 'ASME B36.10M', 'B36.19M', 'B36.10M'], '/resources/pipe-schedules') +
- T(['weight calculator', 'pipe weight'], '/resources/weight-calculator', True) + T(['EN 10204 3.1'], '/#quality') + T(['linear checking'], '/#quality', True) +
+ T(['weight calculator', 'pipe weight'], '/resources/weight-calculator', True) + T(['linear checking'], '/#quality', True) +
  T(['oil &amp; gas', 'oil and gas'], '/industries#oil-gas', True) + T(['petrochemical'], '/industries#chemical', True) + T(['pharmaceutical'], '/industries#pharma', True) +
  T(['food, dairy', 'dairy'], '/industries#food', True) + T(['EPC'], '/industries#process-epc') + T(['data centre'], '/industries#data-centre', True) +
  T(['About Us'], '/about'))

@@ -117,13 +117,13 @@ def run(b, OUT, PD, G, gd):
                 same_t = ''.join(f'<a class="chip" href="{base}/{x["slug"]}">{x["name"]}</a>' for x in combo_ok if x is not g)
                 same_g = ''.join(f'<a class="chip" href="/products/{p["slug"]}/{tslug(o[0])}/{g["slug"]}">{tname(o[0])}</a>' for o in p['types'] if o is not t and form_for(p, o) and spec_of(g, form_for(p, o)))
                 other_p = ''.join(f'<a class="chip" href="/products/{q["slug"]}/{tslug(o[0])}/{g["slug"]}">{combo_name(q, o, g)}</a>' for q in PD if q is not p and q['slug'] in COMBO for o in q['types'][:2] if form_for(q, o) and spec_of(g, form_for(q, o)))
-                write(f'products/{p["slug"]}/{ts}/{g["slug"]}', b.head(f'{cn} | {spec} | CAS Pipefit'.replace('&amp;', '&').replace('&', '&amp;'), f'{cn} to {spec} and {t[2]}: chemical composition, mechanical properties and dimensions. Supplied with EN 10204 3.1 certificates by CAS Pipefit.'[:160], f'{base}/{g["slug"]}') + b.header('products')
+                write(f'products/{p["slug"]}/{ts}/{g["slug"]}', b.head(f'{cn} | {spec} | CAS Pipefit'.replace('&amp;', '&').replace('&', '&amp;'), f'{cn} to {spec} and {t[2]}: chemical composition, mechanical properties and dimensions. Supplied with certificates by CAS Pipefit.'[:160], f'{base}/{g["slug"]}') + b.header('products')
                   + phero(b, crumbs(('/products', 'Products'), (f'/products/{p["slug"]}', p['name']), (base, tn), (None, g['name'])), f'{p["name"]} · {g["name"]}', cn,
-                          f'{t[1]} Made to {spec} and {t[2]}, supplied with EN 10204 3.1 certificates.',
+                          f'{t[1]} Made to {spec} and {t[2]}, supplied with certificates.',
                           f'<div class="cta-row"><a class="btn btn--light" href="/contact">Request {cn} <span class="arr">&rarr;</span></a><a class="btn btn--line-light" href="/materials/{g["slug"]}">{g["name"]} grade data</a></div>') + f'''
 <section class="sec"><div class="wrap two two--top">
  <div class="rv"><p class="num"><i>00</i> Summary</p><h2 class="h2">At a glance</h2><hr class="rule"></div>
- <div class="rv">{tbl(['Item', 'Detail'], [('Specification', spec), ('Dimensional standard', t[2]), ('Grade', g['name']), ('UNS', g['uns']), ('W.Nr.', g['wnr']), ('Certificates', 'EN 10204 3.1')])}</div>
+ <div class="rv">{tbl(['Item', 'Detail'], [('Specification', spec), ('Dimensional standard', t[2]), ('Grade', g['name']), ('UNS', g['uns']), ('W.Nr.', g['wnr']), ('Certificates', 'With every dispatch')])}</div>
 </div></section>
 <section class="sec sec--tint" id="chem"><div class="wrap two two--top">
  <div class="rv"><p class="num"><i>01</i> Chemistry</p><h2 class="h2">{g['name']} chemical composition</h2><hr class="rule"><p style="margin-top:24px">Limits per {spec}. If these figures and your mill certificate differ, the certificate applies. <a class="link" href="/materials/{g['slug']}">Full {g['name']} data &rarr;</a></p></div>
@@ -143,7 +143,7 @@ def run(b, OUT, PD, G, gd):
  <h3 class="h3" style="margin-top:28px">Other {p['name'].lower()} in {g['name']}</h3><div class="chips rv">{same_g}</div>
  <h3 class="h3" style="margin-top:28px">More in {g['name']}</h3><div class="chips rv">{other_p}<a class="chip" href="/materials/{g['slug']}">{g['name']} grade data</a></div>
 </div></section>
-''' + b.band(f'Request {cn}', 'Send size, class or schedule and quantity. We reply with a technical quotation and EN 10204 3.1 certificates.') + b.FOOTER)
+''' + b.band(f'Request {cn}', 'Send size, class or schedule and quantity. We reply with a technical quotation. Certificates come with every dispatch.') + b.FOOTER)
 
     # ---- flange class pages ----
     for (cs, cn), rows in zip(CLASSES, (gd.FL150, gd.FL300)):

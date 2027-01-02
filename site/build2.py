@@ -21,7 +21,7 @@ def products_hub(b):
     return b.head('Products | CAS Pipefit', 'SFN data centre piping, piping spools, headers, nozzles, strainers, flanges, buttweld fittings, stainless steel pipes and tubes and 3-A sanitary fittings from CAS Pipefit, Umbergaon.', '/products') + b.header('products') + phero(b, crumbs((None, 'Products')), 'Products',
       'Our product portfolio', 'SFN piping for data centre cooling, plus piping spools, headers, nozzles, strainers, flanges, buttweld fittings, stainless steel pipes and tubes, and 3-A sanitary fittings. Open any product for sizes, standards, grades and what to send us.') + f'''
 <section class="sec"><div class="wrap">
- <div class="sec__head sec__head--row rv"><div><p class="num"><i>01</i> Portfolio</p><h2 class="h2">All products</h2></div><p>Fabricated in our Umbergaon workshop or supplied in the same grades, with EN 10204 3.1 certificates.</p></div>
+ <div class="sec__head sec__head--row rv"><div><p class="num"><i>01</i> Portfolio</p><h2 class="h2">All products</h2></div><p>Fabricated in our Umbergaon workshop or supplied in the same grades, with certificates.</p></div>
  <div class="pcards rv" id="supply">{''.join(card(p) for p in PD)}</div>
 </div></section>
 <section class="sec sec--tint" id="materials"><div class="wrap">

@@ -14,7 +14,7 @@ def run(b, OUT, PD, G):
              'and prefabricated piping assemblies, fabricated to customer drawings in its own workshop in Umbergaon (Valsad district), Gujarat. '
              'It also supplies flanges, buttweld fittings, stainless steel pipes and tubes and 3-A sanitary fittings, and builds Secondary Fluid '
              'Network (SFN) piping for data centre liquid cooling. Materials include austenitic stainless steel (304/304L, 316/316L), duplex and '
-             'super duplex, and nickel alloys. Every dispatch is supplied with EN 10204 3.1 certificates. It serves oil & gas, chemical and '
+             'super duplex, and nickel alloys. Every dispatch is supplied with certificates. It serves oil & gas, chemical and '
              'petrochemical, pharmaceutical and biotech, food, dairy and beverage, process industries and EPC contractors, and data centres.')
     L = ['# CAS Pipefit Pvt. Ltd.', '', '> ' + about, '',
          'Contact: phone and WhatsApp +91 90811 13301. Works: Plot No. 65, Survey No. 63/P1/65, Krishna Industrial Park, Sanjan–Umbergaon Road, '
@@ -50,7 +50,7 @@ def run(b, OUT, PD, G):
          'location': [{'@type': 'Place', 'name': 'Works, Umbergaon', 'address': addr('Plot No. 65, Survey No. 63/P1/65, Krishna Industrial Park, Sanjan–Umbergaon Road', 'Umbergaon, Valsad', '396170', 'Gujarat')},
                       {'@type': 'Place', 'name': 'Head office, Mumbai', 'address': addr('51A, Cutch Castle, 14-B, 2nd Floor, JSS Road, Opera House', 'Mumbai', '400004', 'Maharashtra')}],
          'contactPoint': {'@type': 'ContactPoint', 'telephone': '+91-90811-13301', 'contactType': 'sales'},
-         'knowsAbout': [n for n, _, _ in prods] + [n for n, _ in grades] + ['ASME B16.5', 'ASME B16.9', 'EN 10204 3.1', 'Prefabricated piping assemblies'],
+         'knowsAbout': [n for n, _, _ in prods] + [n for n, _ in grades] + ['ASME B16.5', 'ASME B16.9', 'Prefabricated piping assemblies'],
          'makesOffer': [{'@type': 'Offer', 'itemOffered': {'@type': 'Product', 'name': n, 'url': f'{S}/products/{s}', 'description': d}} for n, s, d in prods]},
         {'@type': 'WebSite', '@id': S + '/#site', 'url': S + '/', 'name': 'CAS Pipefit', 'publisher': {'@id': S + '/#org'}, 'inLanguage': 'en-IN'}]}
     tag = '<script type="application/ld+json">' + json.dumps(org, ensure_ascii=False) + '</script>\n<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">\n'
