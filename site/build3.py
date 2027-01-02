@@ -79,3 +79,7 @@ for p in _thin:
 sm = os.path.join(b.OUT, 'sitemap.xml'); s = open(sm).read()
 s = re.sub(r'<url><loc>' + re.escape(b.SITE) + r'(/[^<]*)</loc>.*?</url>', lambda m: '' if m.group(1) in _thin_urls else m.group(0), s, flags=re.S)
 open(sm, 'w').write(s)
+
+# Cloudflare Pages: clean main page addresses, 404 page, old WordPress links (2027-01-02)
+import golive
+golive.run(b.OUT)
